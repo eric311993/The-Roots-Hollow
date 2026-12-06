@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#c9d6ba">
+<title>網頁設計 Web Design · 樹根樹洞 The Roots Hollow</title>
+<meta name="description" content="Eric CH 的網頁設計服務：官網、報名與預約系統、中英雙語、長輩也好操作。紐約與台灣的華語機構、工作室、廟宇社團。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@300;400;500&family=LXGW+WenKai+TC:wght@300;400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Caveat:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+/* ── Reset ── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+/* ── Tokens ── */
+:root {
+  --paper:   #f5f0e8;
+  --paper-2: #ede6d6;
+  --paper-3: #e4dbc8;
+  --ink:     #2c251a;
+  --ink-mid: #6b5c48;
+  --ink-soft:#a0917e;
+  --rule:    #cfc0a8;
+  --moss:    #7a8c65;
+  --clay:    #9e7c5a;
+
+  --serif-en: 'Cormorant Garamond', Georgia, serif;
+  --serif-zh: 'LXGW WenKai TC', serif;
+  --title-zh: 'Zen Maru Gothic', sans-serif;
+  --hand:     'Caveat', cursive;
+
+  --max: 480px;
+  --gutter: 1.5rem;
+  color-scheme: light;
+}
+
+/* ── Body ── */
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Caveat', 'LXGW WenKai TC', serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+
+/* Paper texture overlay */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:1000;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.6;
+}
+
+/* ── Layout ── */
+.page {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* ── Ruled lines background ── */
+.lined {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 1.9em,
+    var(--rule) 1.9em,
+    var(--rule) calc(1.9em + 0.5px)
+  );
+  background-size: 100% 1.9em;
+  background-position: 0 0.95em;
+}
+
+/* ── Nav ── */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 99;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(0.9rem + env(safe-area-inset-top)) var(--gutter) 0.9rem;
+  background: #c9d6ba;
+  box-shadow: 0 2px 12px rgba(44,37,26,0.12), 0 1px 3px rgba(44,37,26,0.08);
+  transition: background 0.4s;
+}
+.nav::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+.nav-logo {
+  height: 36px;
+  width: 36px;
+  object-fit: contain;
+  mix-blend-mode: normal;
+  background: #f5f0e8;
+  border-radius: 50%;
+  padding: 2px;
+  flex-shrink: 0;
+}
+.nav-brand-zh-link {
+  font-family: 'LXGW WenKai TC', serif;
+  font-size: 1.2rem;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.nav-brand-en-link {
+  font-family: 'Caveat', cursive;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.nav-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  pointer-events: none;
+}
+.nav-center a {
+  pointer-events: all;
+}
+.nav-menu-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.nav-menu-btn span {
+  display: block;
+  width: 22px;
+  height: 1px;
+  background: var(--ink-mid);
+  transition: all 0.3s;
+}
+
+/* Mobile menu */
+.nav-drawer {
+  position: fixed;
+  top: 0; left: -100%;
+  width: 70%;
+  max-width: 280px;
+  height: 100vh;
+  background: var(--paper-2);
+  z-index: 200;
+  padding: 4rem 2rem 2rem;
+  transition: left 0.4s ease;
+  border-right: 1px solid var(--rule);
+}
+.nav-drawer.open { left: 0; }
+.nav-drawer-close {
+  position: absolute;
+  top: 1.2rem; left: 1.2rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--hand);
+  font-size: 1.4rem;
+  color: var(--ink-mid);
+}
+.nav-drawer ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+.nav-drawer a {
+  font-family: var(--title-zh);
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: 0.08em;
+}
+body.en-mode .nav-drawer a {
+  font-family: var(--hand);
+  font-size: 1.3rem;
+  letter-spacing: 0.05em;
+}
+.nav-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(44,37,26,0.3);
+  z-index: 199;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.nav-overlay.show { opacity:1; pointer-events:all; }
+
+/* ── Sections ── */
+.section {
+  padding: 4rem 0 4rem;
+  border-top: 1px solid var(--rule);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.section.page {
+  padding: 4rem var(--gutter);
+}
+.section.visible { opacity:1; transform:translateY(0); }
+.section:first-of-type { border-top: none; }
+
+.section-eyebrow {
+  font-family: var(--title-zh);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink-mid);
+  letter-spacing: 0.08em;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+.section-eyebrow--about {
+  margin-bottom: 1.5rem;
+}
+
+/* ── 1. Welcome ── */
+.welcome {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5rem var(--gutter) 5rem;
+  position: relative;
+  overflow: hidden;
+  border-top: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.welcome-logo {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  display: block;
+  margin-bottom: 2.2rem;
+  mix-blend-mode: multiply;
+}
+
+.welcome-title {
+  font-family: var(--hand);
+  font-size: clamp(2.4rem, 10vw, 3.2rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 1.8rem;
+  text-align: center;
+}
+
+.welcome-title-zh {
+  font-family: var(--title-zh);
+  font-size: 1.6rem;
+  color: var(--ink-mid);
+  letter-spacing: 0.15em;
+  margin-bottom: 0.4rem;
+  text-align: center;
+}
+
+.welcome-rule {
+  width: 28px;
+  height: 1px;
+  background: var(--rule);
+  margin-bottom: 1.8rem;
+}
+
+.welcome-desc {
+  font-size: 0.95rem;
+  color: var(--ink-mid);
+  line-height: 2.1;
+  max-width: 320px;
+  margin-bottom: 3rem;
+}
+
+.welcome-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--title-zh);
+  font-size: 1rem;
+  color: var(--ink-mid);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.2rem;
+  transition: color 0.2s, border-color 0.2s;
+  width: fit-content;
+}
+.welcome-cta:hover { color: var(--ink); border-color: var(--ink-mid); }
+
+/* Branch deco in welcome */
+.welcome-deco {
+  position: absolute;
+  right: 0;
+  bottom: 120px;
+  width: 200px;
+  opacity: 1;
+  pointer-events: none;
+}
+
+/* ── 2. Story ── */
+.story-title {
+  font-family: var(--title-zh);
+  font-size: 1.8rem;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+  text-align: center;
+}
+.story-title-en {
+  font-family: var(--serif-en);
+  font-style: italic;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.06em;
+  margin-bottom: 2rem;
+}
+.story-body {
+  font-size: 0.92rem;
+  color: var(--ink-mid);
+  line-height: 2.1;
+}
+body.en-mode .story-body {
+  font-size: 1.2rem;
+}
+body.en-mode .welcome-desc,
+body.en-mode .about-body,
+body.en-mode .services-intro,
+body.en-mode .contact-intro,
+body.en-mode .service-desc {
+  font-size: 1.2rem;
+}
+.story-body p + p { margin-top: 1.2em; }
+.story-expand { display: none; }
+.story-expand.open { display: block; }
+.story-expand p + p { margin-top: 1.2em; }
+
+.story-verse {
+  font-family: var(--serif-zh);
+  font-size: 0.9rem;
+  color: var(--ink);
+  line-height: 2.3;
+  padding-left: 1rem;
+  border-left: 1.5px solid var(--rule);
+  margin: 1.8rem 0 !important;
+}
+
+.story-logo {
+  width: 80px;
+  opacity: 0.85;
+  display: block;
+  margin: 2rem 0;
+  mix-blend-mode: multiply;
+}
+
+/* ── Toggle button ── */
+.toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--rule);
+  padding: 0 0 0.2rem;
+  font-family: var(--title-zh);
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.toggle-btn:hover { color: var(--ink-mid); }
+.toggle-arrow { transition: transform 0.3s; display: inline-block; }
+.toggle-arrow.up { transform: rotate(180deg); }
+
+/* ── 3. About ── */
+.about-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  font-family: var(--hand);
+  font-size: 2rem;
+  color: var(--ink);
+  margin-bottom: 0.3rem;
+  margin-top: -1.3rem;
+  justify-content: center;
+}
+.about-role {
+  font-family: var(--title-zh);
+  font-style: normal;
+  font-size: 0.85rem;
+  color: var(--ink-mid);
+  letter-spacing: 0.06em;
+  margin: 0;
+}
+.creds-row {
+  display: flex;
+  gap: 1rem;
+  align-items: stretch;
+  margin-bottom: 2.5rem;
+}
+.cred-sep { display: none; }
+
+@media (max-width: 480px) {
+  .creds-row {
+    flex-direction: column-reverse;
+    gap: 1.2rem;
+  }
+  .cred-photo-placeholder {
+    max-height: 180px;
+    max-width: 160px;
+    margin: 0 auto;
+  }
+  .cred-br { display: none; }
+  .cred-sep { display: inline; }
+}
+.creds {
+  flex: 1;
+  min-width: 0;
+}
+.cred-photo-placeholder {
+  flex: 1;
+  min-width: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  max-height: 220px;
+}
+.about-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  display: block;
+  border-radius: 10px;
+}
+.cred-item {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--paper-3);
+  font-size: 0.78rem;
+  font-family: 'Caveat', 'LXGW WenKai TC', serif;
+  color: var(--ink-mid);
+  line-height: 1.6;
+  text-align: center;
+}
+.cred-item:first-child { border-top: 1px solid var(--paper-3); }
+.cred-item > span { display: block; }
+.cred-dot { display: none; }
+.cred-item::before { content: none; }
+.about-body {
+  font-size: 0.92rem;
+  color: var(--ink-mid);
+  line-height: 2.1;
+}
+.about-body p + p { margin-top: 1.2em; }
+.about-expand { display: none; }
+.about-expand.open { display: block; }
+.about-expand p + p { margin-top: 1.2em; }
+
+.about-sig {
+  margin-top: 2rem;
+  padding-top: 0;
+  font-family: var(--hand);
+  font-size: 1.1rem;
+  color: var(--ink-mid);
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.about-sig-sub {
+  font-family: var(--serif-en);
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+/* ── 4. Services ── */
+.services-intro {
+  font-size: 0.88rem;
+  color: var(--ink-mid);
+  line-height: 1.9;
+  margin-bottom: 2rem;
+}
+
+.service-item {
+  padding: 1.6rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.service-item:first-of-type { border-top: 1px solid var(--rule); }
+
+.service-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  margin-bottom: 0.8rem;
+  text-align: center;
+}
+.service-name {
+  font-family: var(--title-zh);
+  font-size: 0.97rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+.service-price-tag {
+  font-family: var(--serif-en);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.usd-tag {
+  font-style: italic;
+  font-size: 0.78em;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+.service-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  justify-content: center;
+}
+.service-en {
+  font-family: var(--serif-en);
+  font-style: italic;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  margin-bottom: 0.6rem;
+}
+body.en-mode .story-title-en,
+body.en-mode .num-hint,
+body.en-mode .num-label,
+body.en-mode .services-intro,
+body.en-mode .about-role,
+body.en-mode .service-en,
+body.en-mode .contact-intro {
+  font-family: 'Caveat', cursive;
+  font-style: normal;
+}
+body.en-mode .service-en { display: none; }
+body.en-mode {
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+}
+body.en-mode .story-title,
+body.en-mode .about-name,
+body.en-mode .section-eyebrow,
+body.en-mode .service-name,
+body.en-mode .about-role,
+body.en-mode .toggle-btn,
+body.en-mode .welcome-cta,
+body.en-mode .welcome-title,
+body.en-mode .cta-btn,
+body.en-mode .num-btn {
+  font-family: 'Caveat', cursive;
+}
+.service-duration {
+  font-family: var(--serif-en);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--ink-soft);
+  letter-spacing: 0.04em;
+  margin-bottom: 0.8rem;
+}
+.service-desc {
+  font-size: 0.85rem;
+  color: var(--ink-mid);
+  line-height: 1.85;
+}
+
+.service-note {
+  margin-top: 1.5rem;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  line-height: 1.9;
+}
+
+/* ── Rainbow calc link ── */
+.tool-row {
+  margin-top: 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+  gap: 1rem;
+}
+.tool-row-left h4 {
+  font-family: var(--serif-zh);
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 0.2rem;
+}
+.tool-row-left p {
+  font-family: var(--serif-en);
+  font-style: italic;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+.tool-row-arrow {
+  font-family: var(--serif-en);
+  font-size: 1.2rem;
+  color: var(--ink-soft);
+  flex-shrink: 0;
+  transition: transform 0.3s, color 0.2s;
+}
+.tool-row:hover .tool-row-arrow { transform: translateX(4px); color: var(--ink-mid); }
+
+/* ── 5. Numerology ── */
+.num-title {
+  font-family: var(--title-zh);
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+.num-label {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.06em;
+  margin-bottom: 0.5rem;
+  font-family: var(--serif-zh);
+}
+.num-input-row {
+  display: flex;
+  gap: 0.6rem;
+  align-items: stretch;
+}
+.num-input {
+  flex: 1;
+  min-width: 0;
+  max-width: calc(100% - 5rem);
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--paper-2);
+  font-family: var(--title-zh);
+  font-size: 0.95rem;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.num-input::placeholder { color: var(--ink-soft); font-size: 0.88rem; }
+.num-input:focus { border-color: var(--ink-mid); }
+.num-btn {
+  padding: 0.6rem 1.2rem;
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  font-family: var(--title-zh);
+  font-size: 0.95rem;
+  color: var(--ink-mid);
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.num-btn:hover { border-color: var(--ink-mid); color: var(--ink); }
+.num-hint {
+  margin-top: 0.5rem;
+  font-size: 0.7rem;
+  color: var(--ink-soft);
+}
+.num-result {
+  display: none;
+  margin-top: 2rem;
+  padding-top: 1.8rem;
+  border-top: 1px solid var(--rule);
+  animation: fadeUp 0.5s ease;
+}
+.num-result.show { display: block; }
+.num-result-num {
+  font-family: var(--hand);
+  font-size: 3.5rem;
+  color: var(--ink);
+  line-height: 1;
+  margin-bottom: 0.8rem;
+}
+.num-result-title {
+  font-family: var(--serif-zh);
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 0.8rem;
+}
+.num-result-desc {
+  font-size: 0.88rem;
+  color: var(--ink-mid);
+  line-height: 2;
+}
+.num-result-cta {
+  margin-top: 1.5rem;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  line-height: 1.9;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--paper-3);
+}
+
+/* ── Language toggle ── */
+.lang-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.3rem;
+  font-family: var(--hand);
+  font-size: 0.85rem;
+}
+.lang-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--hand);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  padding: 0.2rem 0.4rem;
+  transition: color 0.2s;
+}
+.lang-btn.active { color: var(--ink); border-bottom: 1px solid var(--ink-mid); }
+.lang-btn:hover { color: var(--ink-mid); }
+.lang-divider { color: var(--rule); font-size: 0.7rem; }
+
+/* Hide/show by language */
+.zh { display: block; }
+.en { display: none; }
+body.en-mode .zh { display: none; }
+body.en-mode .en { display: block; }
+/* For inline elements */
+span.zh, a.zh { display: inline; }
+span.en, a.en { display: none; }
+body.en-mode span.zh, body.en-mode a.zh { display: none; }
+body.en-mode span.en, body.en-mode a.en { display: inline; }
+
+/* ── Booking Flow ── */
+.booking-flow {
+  margin-bottom: 2.5rem;
+}
+.booking-flow-title {
+  font-family: var(--title-zh);
+  font-size: 0.85rem;
+  color: var(--ink-mid);
+  letter-spacing: 0.06em;
+  margin-bottom: 1.2rem;
+}
+.bflow-steps {
+  display: flex;
+  flex-direction: column;
+}
+.bflow-step {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  position: relative;
+}
+.bflow-num {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  background: var(--paper-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif-en);
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  flex-shrink: 0;
+  z-index: 1;
+}
+.bflow-line {
+  position: absolute;
+  left: 12px;
+  top: 26px;
+  width: 1px;
+  height: calc(100%);
+  background: var(--rule);
+}
+.bflow-content {
+  padding-bottom: 1.2rem;
+  flex: 1;
+}
+.bflow-main {
+  font-family: var(--serif-zh);
+  font-size: 0.88rem;
+  color: var(--ink);
+  padding-top: 0.25rem;
+  line-height: 1.6;
+}
+.bflow-sub {
+  font-family: var(--serif-en);
+  font-style: italic;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  margin-top: 0.15rem;
+}
+.bflow-note {
+  font-family: var(--serif-en);
+  font-style: italic;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  margin-top: 0.2rem;
+}
+
+/* ── 6. Contact ── */
+.contact-intro {
+  font-size: 0.92rem;
+  color: var(--ink-mid);
+  line-height: 2.1;
+  margin-bottom: 2.5rem;
+}
+.contact-list { list-style: none; }
+.contact-list li {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--paper-3);
+  font-size: 0.95rem;
+}
+.contact-list li:first-child { border-top: 1px solid var(--paper-3); }
+.c-label {
+  font-family: var(--hand);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  width: 3.5rem;
+  flex-shrink: 0;
+}
+.c-val { color: var(--ink-mid); line-height: 1.7; }
+.c-val a { color: var(--ink-mid); text-decoration: underline; text-underline-offset: 3px; }
+.c-val a:hover { color: var(--ink); }
+
+.contact-cta {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.cta-btn {
+  display: block;
+  padding: 0.85rem 1.2rem;
+  text-align: center;
+  text-decoration: none;
+  font-family: var(--hand);
+  font-size: 1.05rem;
+  letter-spacing: 0.05em;
+  transition: all 0.2s;
+}
+.cta-btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+.cta-btn-primary:hover { background: var(--ink-mid); }
+.cta-btn-secondary {
+  border: 1px solid var(--rule);
+  color: var(--ink-mid);
+}
+.cta-btn-secondary:hover { border-color: var(--ink-mid); color: var(--ink); }
+
+/* ── Footer ── */
+footer {
+  padding: 3rem var(--gutter);
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: var(--max);
+  margin: 0 auto;
+}
+.footer-brand {
+  font-family: var(--hand);
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+.footer-copy {
+  font-size: 0.7rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.04em;
+}
+
+/* ── Animations ── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(10px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+
+
+
+/* ── 網頁設計頁 ── */
+.wd-hero { padding-top: 6.5rem; }
+.wd-title { font-family: var(--title-zh); font-weight: 400; font-size: 1.6rem; line-height: 1.5; margin: 0.4rem 0 1rem; color: var(--ink); }
+body.en-mode .wd-title { font-family: var(--serif-en); font-size: 1.9rem; }
+.wd-lead { font-size: 0.95rem; color: var(--ink-mid); }
+.wd-quote { font-family: var(--serif-zh); font-size: 0.86rem; color: var(--ink-soft); }
+.wd-tag { display:inline-block; font-size: 0.72rem; letter-spacing: .04em; color: var(--moss); border: 1px solid var(--rule); border-radius: 999px; padding: 0 0.7em; line-height: 1.8; margin: 0 0.3em 0.3em 0; }
+.wd-work { border-top: 1px dashed var(--rule); padding: 1.1rem 0; }
+.wd-work:first-of-type { border-top: none; }
+.wd-work-name { font-family: var(--title-zh); font-size: 1.02rem; color: var(--ink); }
+.wd-work-link { font-family: var(--serif-en); font-size: 0.9rem; }
+.wd-work-link a { color: var(--clay); }
+.wd-work p { font-size: 0.86rem; color: var(--ink-mid); margin-top: 0.3rem; }
+.wd-points { list-style: none; margin-top: 0.6rem; }
+.wd-points li { position: relative; padding-left: 1.1em; font-size: 0.9rem; color: var(--ink-mid); margin: 0.45rem 0; }
+.wd-points li::before { content: '·'; position: absolute; left: 0.2em; color: var(--moss); font-weight: 700; }
+.wd-points b { color: var(--ink); font-weight: 500; }
+.footer-link { font-size: 0.78rem; color: var(--ink-soft); }
+.footer-link a { color: var(--ink-soft); }
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="nav" id="nav">
+  <button class="nav-menu-btn" onclick="openMenu()" aria-label="選單">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-center">
+    <a href="/" class="nav-brand-zh-link">樹根樹洞</a>
+    <img src="logo.PNG" alt="" class="nav-logo">
+    <a href="/" class="nav-brand-en-link">The Roots Hollow</a>
+  </div>
+  <div class="lang-toggle">
+    <button class="lang-btn active" id="btnZh" onclick="setLang('zh')">中</button>
+    <span class="lang-divider">·</span>
+    <button class="lang-btn" id="btnEn" onclick="setLang('en')">EN</button>
+  </div>
+</nav>
+
+<div class="nav-overlay" id="overlay" onclick="closeMenu()"></div>
+<div class="nav-drawer" id="drawer">
+  <button class="nav-drawer-close" onclick="closeMenu()">✕</button>
+  <ul>
+    <li><a href="#top" onclick="closeMenu()"><span class="zh">網頁設計</span><span class="en">Web Design</span></a></li>
+    <li><a href="#offer" onclick="closeMenu()"><span class="zh">服務項目</span><span class="en">Services</span></a></li>
+    <li><a href="#work" onclick="closeMenu()"><span class="zh">作品</span><span class="en">Work</span></a></li>
+    <li><a href="#approach" onclick="closeMenu()"><span class="zh">做法</span><span class="en">Approach</span></a></li>
+    <li><a href="#wd-contact" onclick="closeMenu()"><span class="zh">聯繫</span><span class="en">Contact</span></a></li>
+    <li><a href="/" onclick="closeMenu()"><span class="zh">← 樹根樹洞首頁</span><span class="en">← The Roots Hollow</span></a></li>
+  </ul>
+</div>
+
+<!-- 1. 開頭 -->
+<section class="section page wd-hero" id="top">
+  <p class="section-eyebrow zh">Web Design · 網頁設計</p>
+  <p class="section-eyebrow en">Web Design</p>
+  <h1 class="wd-title zh">把複雜的事，<br>做成每個人都會用的網站。</h1>
+  <h1 class="wd-title en">Websites that make complicated things simple for everyone.</h1>
+  <p class="wd-lead zh">我是 Eric CH。資工背景，做過企管與專案管理，也當過多年的幼兒園老師。現在除了樹根樹洞，也幫社團、廟宇、工作室和小型機構做網站與線上系統。</p>
+  <p class="wd-lead en">I'm Eric CH. My background is in computer science, business administration and project management — and I spent years as a preschool teacher. Alongside The Roots Hollow, I build websites and online systems for community groups, temples, studios and small organizations.</p>
+  <p class="wd-lead zh" style="margin-top:0.8em;">我在意的不是畫面多花俏，而是<b>真正會用到的人</b>：長輩、義工、第一次上網報名的人，都能自己順利完成。</p>
+  <p class="wd-lead en" style="margin-top:0.8em;">What I care about most is not flashy design, but <b>the people who actually use it</b> — elders, volunteers, first-time users — being able to finish on their own.</p>
+</section>
+
+<!-- 2. 服務項目 -->
+<section class="section page" id="offer">
+  <p class="section-eyebrow zh">Services · 服務項目</p>
+  <p class="section-eyebrow en">Services</p>
+  <p class="services-intro zh">依需求報價。先聊聊你想做什麼，我們再一起決定範圍。</p>
+  <p class="services-intro en">Quoted by project. Tell me what you have in mind, and we'll decide the scope together.</p>
+
+  <div class="service-item">
+    <div class="service-header">
+      <p class="service-name zh">官網與形象網站</p><p class="service-name en">Websites</p>
+    </div>
+    <div class="service-desc">
+      <p class="zh">介紹你是誰、做什麼、怎麼聯絡。單頁或多頁、中英雙語、手機優先。舊網站也可以改版搬家，網域一起處理。</p>
+      <p class="en">Who you are, what you do, how to reach you. Single or multi-page, bilingual Chinese/English, mobile-first. I can also redesign and move an existing site, domain included.</p>
+    </div>
+  </div>
+
+  <div class="service-item">
+    <div class="service-header">
+      <p class="service-name zh">報名、登記、預約系統</p><p class="service-name en">Registration &amp; Booking Systems</p>
+    </div>
+    <div class="service-desc">
+      <p class="zh">線上報名表、後台名單、收款紀錄、列印報名表與收據、名冊報表。可以分權限給不同的義工使用，每一筆修改都有紀錄。</p>
+      <p class="en">Online forms, an admin dashboard, payment records, printable forms and receipts, and reports. Different roles for different volunteers, with every change recorded.</p>
+    </div>
+  </div>
+
+  <div class="service-item">
+    <div class="service-header">
+      <p class="service-name zh">實用小工具</p><p class="service-name en">Small Tools</p>
+    </div>
+    <div class="service-desc">
+      <p class="zh">計算器、查詢工具、互動頁面，例如生命靈數、農曆換算、課程報名頁。</p>
+      <p class="en">Calculators, lookup tools and interactive pages — for example numerology, lunar calendar conversion, or a course sign-up page.</p>
+    </div>
+  </div>
+
+  <div class="service-item">
+    <div class="service-header">
+      <p class="service-name zh">操作手冊與交接</p><p class="service-name en">Manuals &amp; Handover</p>
+    </div>
+    <div class="service-desc">
+      <p class="zh">附中英文操作手冊（網頁版與 PDF），帳號、網域、主機都整理成紀錄交給你，不會只有我知道怎麼用。</p>
+      <p class="en">Bilingual manuals (web and PDF), plus a written record of accounts, domains and hosting — so it never depends on me alone.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 作品 -->
+<section class="section page" id="work">
+  <p class="section-eyebrow zh">Work · 作品</p>
+  <p class="section-eyebrow en">Work</p>
+
+  <div class="wd-work">
+    <p class="wd-work-name zh">紐約花蓮慈惠堂 · 點燈與法會線上報名系統</p>
+    <p class="wd-work-name en">New York Hua Lian Tsu Hui Temple · Online Registration</p>
+    <p class="wd-work-link"><a href="https://register.nytht.org" target="_blank" rel="noopener">register.nytht.org</a></p>
+    <p class="zh">點燈、禮斗、法會、植福還祿庫的線上報名，加上義工後台：收款、交款點收、燈號分配、名冊與太歲表、列印報名表與收執聯。中英雙語，專為長輩和義工設計的大字介面。</p>
+    <p class="en">Online registration for lamp lighting, Li Dou and ceremonies, with a volunteer dashboard for payments, handovers, lamp numbers, reports and printed receipts. Bilingual, with a large-type interface designed for elders and volunteers.</p>
+    <p><span class="wd-tag">中英雙語</span><span class="wd-tag">後台與權限</span><span class="wd-tag">收款紀錄</span><span class="wd-tag">列印收據</span></p>
+  </div>
+
+  <div class="wd-work">
+    <p class="wd-work-name zh">紐約花蓮慈惠堂 · 官網改版</p>
+    <p class="wd-work-name en">New York Hua Lian Tsu Hui Temple · Website</p>
+    <p class="wd-work-link"><a href="https://www.nytht.org" target="_blank" rel="noopener">www.nytht.org</a></p>
+    <p class="zh">供奉神明、活動與法會介紹，首頁的報名按鈕會依報名系統目前開放的項目自動更新。</p>
+    <p class="en">Deities, events and ceremonies, with homepage registration buttons that update automatically based on what is currently open.</p>
+  </div>
+
+  <div class="wd-work">
+    <p class="wd-work-name zh">樹根樹洞 The Roots Hollow</p>
+    <p class="wd-work-name en">The Roots Hollow</p>
+    <p class="wd-work-link"><a href="/">therootshollow.com</a></p>
+    <p class="zh">我自己的工作室網站：服務介紹、預約流程、生命靈數小工具。</p>
+    <p class="en">My own studio site: sessions, booking flow, and a numerology mini-tool.</p>
+  </div>
+</section>
+
+<!-- 4. 做法 -->
+<section class="section page" id="approach">
+  <p class="section-eyebrow zh">Approach · 怎麼做</p>
+  <p class="section-eyebrow en">Approach</p>
+  <ul class="wd-points zh">
+    <li><b>先看人，再做畫面</b>：誰會用、在哪裡用、會卡在哪一步。</li>
+    <li><b>大字、步驟少、白話</b>：一個畫面只做一件事，長輩也能自己完成。</li>
+    <li><b>先預覽、再上線</b>：每次修改都先給你可以實際點的預覽，你說可以才上線。</li>
+    <li><b>費用低、不被綁住</b>：盡量用免月費的方式架站，資料放在你自己的帳號裡。</li>
+  </ul>
+  <ul class="wd-points en">
+    <li><b>People first, then screens</b>: who will use it, where, and where they might get stuck.</li>
+    <li><b>Large type, few steps, plain words</b>: one task per screen, so elders can finish on their own.</li>
+    <li><b>Preview before launch</b>: every change comes as a clickable preview first; it goes live only when you say so.</li>
+    <li><b>Low cost, no lock-in</b>: hosting without monthly platform fees wherever possible, with your data in your own accounts.</li>
+  </ul>
+
+  <div class="booking-flow zh">
+    <p class="booking-flow-title">合作流程</p>
+    <div class="bflow-steps">
+      <div class="bflow-step"><div class="bflow-num">1</div><div class="bflow-line"></div><div class="bflow-content"><p class="bflow-main">聊聊需求 <span class="bflow-sub">Email 或見面，免費</span></p></div></div>
+      <div class="bflow-step"><div class="bflow-num">2</div><div class="bflow-line"></div><div class="bflow-content"><p class="bflow-main">提案與報價</p></div></div>
+      <div class="bflow-step"><div class="bflow-num">3</div><div class="bflow-line"></div><div class="bflow-content"><p class="bflow-main">預覽、修改 <span class="bflow-sub">直到你滿意</span></p></div></div>
+      <div class="bflow-step"><div class="bflow-num">4</div><div class="bflow-content"><p class="bflow-main">上線與交接 <span class="bflow-sub">附操作手冊</span></p></div></div>
+    </div>
+  </div>
+  <div class="booking-flow en">
+    <p class="booking-flow-title">How We Work</p>
+    <div class="bflow-steps">
+      <div class="bflow-step"><div class="bflow-num">1</div><div class="bflow-line"></div><div class="bflow-content"><p class="bflow-main">Talk it through <span class="bflow-sub">by email or in person, free</span></p></div></div>
+      <div class="bflow-step"><div class="bflow-num">2</div><div class="bflow-line"></div><div class="bflow-content"><p class="bflow-main">Proposal and quote</p></div></div>
+      <div class="bflow-step"><div class="bflow-num">3</div><div class="bflow-line"></div><div class="bflow-content"><p class="bflow-main">Preview and revise <span class="bflow-sub">until you're happy</span></p></div></div>
+      <div class="bflow-step"><div class="bflow-num">4</div><div class="bflow-content"><p class="bflow-main">Launch and handover <span class="bflow-sub">with a manual</span></p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. 聯繫 -->
+<section class="section page" id="wd-contact">
+  <p class="section-eyebrow zh">Contact · 聯繫</p>
+  <p class="section-eyebrow en">Contact</p>
+  <p class="contact-intro zh">想做網站或系統，或只是想問問看能不能做，都歡迎來信。中文、英文都可以。</p>
+  <p class="contact-intro en">Whether you have a project in mind or just want to ask if something is possible, feel free to write. Chinese or English is fine.</p>
+  <ul class="contact-list">
+    <li>
+      <span class="c-label">Email</span>
+      <span class="c-val"><a href="mailto:eric@therootshollow.com?subject=%E7%B6%B2%E9%A0%81%E8%A8%AD%E8%A8%88%20Web%20Design">eric@therootshollow.com</a></span>
+    </li>
+    <li>
+      <span class="c-label zh">地點</span>
+      <span class="c-label en">Based in</span>
+      <span class="c-val zh">紐約布魯克林 · 可遠距合作（北美、台灣）</span>
+      <span class="c-val en">Brooklyn, New York · remote projects welcome (North America, Taiwan)</span>
+    </li>
+  </ul>
+  <div class="contact-cta">
+    <a href="mailto:eric@therootshollow.com?subject=%E7%B6%B2%E9%A0%81%E8%A8%AD%E8%A8%88%20Web%20Design" class="cta-btn cta-btn-primary zh">寫信給我</a>
+    <a href="mailto:eric@therootshollow.com?subject=Web%20Design" class="cta-btn cta-btn-primary en">Email me</a>
+  </div>
+</section>
+
+<div style="max-width:var(--max);margin:0 auto;">
+  <footer>
+    <span class="footer-brand">樹根樹洞 · The Roots Hollow</span>
+    <span class="footer-link"><a href="/"><span class="zh">← 回到樹根樹洞首頁</span><span class="en">← Back to The Roots Hollow</span></a></span>
+    <span class="footer-copy">© 2026 Eric CH</span>
+  </footer>
+</div>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => { nav.classList.toggle('solid', window.scrollY > 40); });
+function openMenu() { document.getElementById('drawer').classList.add('open'); document.getElementById('overlay').classList.add('show'); document.body.style.overflow = 'hidden'; }
+function closeMenu() { document.getElementById('drawer').classList.remove('open'); document.getElementById('overlay').classList.remove('show'); document.body.style.overflow = ''; }
+const observer = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.06 });
+document.querySelectorAll('.section').forEach(s => observer.observe(s));
+function setLang(lang) {
+  const en = lang === 'en';
+  document.body.classList.toggle('en-mode', en);
+  document.documentElement.lang = en ? 'en' : 'zh-Hant';
+  document.getElementById('btnEn').classList.toggle('active', en);
+  document.getElementById('btnZh').classList.toggle('active', !en);
+}
+// 網址加 ?lang=en 直接看英文
+if (new URLSearchParams(location.search).get('lang') === 'en') setLang('en');
+</script>
+</body>
+</html>
