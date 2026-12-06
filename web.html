@@ -922,7 +922,14 @@ body.en-mode .wd-title { font-family: var(--serif-en); font-size: 1.9rem; }
 .wd-lead { font-size: 0.95rem; color: var(--ink-mid); }
 .wd-quote { font-family: var(--serif-zh); font-size: 0.86rem; color: var(--ink-soft); }
 .wd-tag { display:inline-block; font-size: 0.72rem; letter-spacing: .04em; color: var(--moss); border: 1px solid var(--rule); border-radius: 999px; padding: 0 0.7em; line-height: 1.8; margin: 0 0.3em 0.3em 0; }
-.wd-work { border-top: 1px dashed var(--rule); padding: 1.1rem 0; }
+.wd-work { border-top: 1px dashed var(--rule); padding: 1.1rem 0; display: flex; gap: 1rem; align-items: flex-start; }
+.wd-work-body { flex: 1; min-width: 0; }
+.wd-thumb { flex: 0 0 96px; display: block; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; background: var(--paper-2); box-shadow: 0 2px 8px rgba(44,37,26,.08); }
+.wd-thumb img { display: block; width: 100%; height: auto; }
+.wd-group { font-size: 0.75rem; letter-spacing: .12em; color: var(--clay); margin-top: 1.6rem; padding-bottom: 0.2rem; }
+.wd-group:first-of-type { margin-top: 0.4rem; }
+.wd-group + .wd-work { border-top: none; }
+.wd-tags { margin-top: 0.4rem !important; }
 .wd-work:first-of-type { border-top: none; }
 .wd-work-name { font-family: var(--title-zh); font-size: 1.02rem; color: var(--ink); }
 .wd-work-link { font-family: var(--serif-en); font-size: 0.9rem; }
@@ -1033,29 +1040,77 @@ body.en-mode .wd-title { font-family: var(--serif-en); font-size: 1.9rem; }
   <p class="section-eyebrow zh">Work · 作品</p>
   <p class="section-eyebrow en">Work</p>
 
+  <p class="wd-group zh">機構網站與系統</p>
+  <p class="wd-group en">Organizations</p>
   <div class="wd-work">
-    <p class="wd-work-name zh">紐約花蓮慈惠堂 · 點燈與法會線上報名系統</p>
-    <p class="wd-work-name en">New York Hua Lian Tsu Hui Temple · Online Registration</p>
-    <p class="wd-work-link"><a href="https://register.nytht.org" target="_blank" rel="noopener">register.nytht.org</a></p>
-    <p class="zh">點燈、禮斗、法會、植福還祿庫的線上報名，加上義工後台：收款、交款點收、燈號分配、名冊與太歲表、列印報名表與收執聯。中英雙語，專為長輩和義工設計的大字介面。</p>
-    <p class="en">Online registration for lamp lighting, Li Dou and ceremonies, with a volunteer dashboard for payments, handovers, lamp numbers, reports and printed receipts. Bilingual, with a large-type interface designed for elders and volunteers.</p>
-    <p><span class="wd-tag">中英雙語</span><span class="wd-tag">後台與權限</span><span class="wd-tag">收款紀錄</span><span class="wd-tag">列印收據</span></p>
+    <a class="wd-thumb" href="https://register.nytht.org" target="_blank" rel="noopener"><img src="img/work-register.webp" alt="" loading="lazy" width="300" height="400"></a>
+    <div class="wd-work-body">
+      <p class="wd-work-name zh">紐約花蓮慈惠堂 · 線上報名系統</p>
+      <p class="wd-work-name en">Tsu Hui Temple · Online Registration</p>
+      <p class="wd-work-link"><a href="https://register.nytht.org" target="_blank" rel="noopener">register.nytht.org</a></p>
+      <p class="zh">點燈、禮斗、法會、植福還祿庫的線上報名，加上義工後台：收款、交款點收、燈號、名冊、列印收據。中英雙語，大字介面。</p>
+      <p class="en">Online registration for lamps and ceremonies, plus a volunteer dashboard for payments, lamp numbers, reports and receipts. Bilingual, large-type interface.</p>
+      <p class="wd-tags"><span class="wd-tag">中英雙語</span><span class="wd-tag">後台與權限</span><span class="wd-tag">列印收據</span></p>
+    </div>
+  </div>
+  <div class="wd-work">
+    <a class="wd-thumb" href="https://www.nytht.org" target="_blank" rel="noopener"><img src="img/work-site.webp" alt="" loading="lazy" width="300" height="400"></a>
+    <div class="wd-work-body">
+      <p class="wd-work-name zh">紐約花蓮慈惠堂 · 官網</p>
+      <p class="wd-work-name en">Tsu Hui Temple · Website</p>
+      <p class="wd-work-link"><a href="https://www.nytht.org" target="_blank" rel="noopener">www.nytht.org</a></p>
+      <p class="zh">供奉神明、各殿位置、年度行事；首頁的報名按鈕會照目前開放的項目自動更新。</p>
+      <p class="en">Deities, halls, the yearly calendar; homepage registration buttons update with what is currently open.</p>
+      
+    </div>
   </div>
 
+  <p class="wd-group zh">命理工具</p>
+  <p class="wd-group en">Metaphysics Tools</p>
   <div class="wd-work">
-    <p class="wd-work-name zh">紐約花蓮慈惠堂 · 官網改版</p>
-    <p class="wd-work-name en">New York Hua Lian Tsu Hui Temple · Website</p>
-    <p class="wd-work-link"><a href="https://www.nytht.org" target="_blank" rel="noopener">www.nytht.org</a></p>
-    <p class="zh">供奉神明、活動與法會介紹，首頁的報名按鈕會依報名系統目前開放的項目自動更新。</p>
-    <p class="en">Deities, events and ceremonies, with homepage registration buttons that update automatically based on what is currently open.</p>
+    <a class="wd-thumb" href="https://calc.therootshollow.com" target="_blank" rel="noopener"><img src="img/work-calc.webp" alt="" loading="lazy" width="300" height="400"></a>
+    <div class="wd-work-body">
+      <p class="wd-work-name zh">彩虹數字計算器</p>
+      <p class="wd-work-name en">Rainbow Numerology Calculator</p>
+      <p class="wd-work-link"><a href="https://calc.therootshollow.com" target="_blank" rel="noopener">calc.therootshollow.com</a></p>
+      <p class="zh">輸入生日，算出五大階段數、先天數、流年流月流日，國曆農曆同時對照。</p>
+      <p class="en">Enter a birthday to get the five life-stage numbers, innate numbers and yearly, monthly and daily cycles — Western and lunar side by side.</p>
+      
+    </div>
+  </div>
+  <div class="wd-work">
+    <a class="wd-thumb" href="https://qimen.therootshollow.com" target="_blank" rel="noopener"><img src="img/work-qimen.webp" alt="" loading="lazy" width="300" height="400"></a>
+    <div class="wd-work-body">
+      <p class="wd-work-name zh">奇門遁甲九宮排盤</p>
+      <p class="wd-work-name en">Qi Men Dun Jia Chart</p>
+      <p class="wd-work-link"><a href="https://qimen.therootshollow.com" target="_blank" rel="noopener">qimen.therootshollow.com</a></p>
+      <p class="zh">輸入時間即時排出九宮盤：局數、值符值使、八門九星八神，陽盤陰盤都有。</p>
+      <p class="en">Instantly draws the nine-palace chart for any time, with all the stars, doors and spirits.</p>
+      
+    </div>
+  </div>
+  <div class="wd-work">
+    <a class="wd-thumb" href="https://hexcasting.trh.nyc" target="_blank" rel="noopener"><img src="img/work-hex.webp" alt="" loading="lazy" width="300" height="400"></a>
+    <div class="wd-work-body">
+      <p class="wd-work-name zh">易經卜卦</p>
+      <p class="wd-work-name en">I Ching Divination</p>
+      <p class="wd-work-link"><a href="https://hexcasting.trh.nyc" target="_blank" rel="noopener">hexcasting.trh.nyc</a></p>
+      <p class="zh">跟著呼吸節奏擲出六爻，顯示本卦、之卦、卦辭與爻辭，有原文和白話對照。</p>
+      <p class="en">Cast six lines in rhythm with your breath, then read the primary and changing hexagrams with the original text and plain-language versions.</p>
+      
+    </div>
   </div>
 
+  <p class="wd-group zh">自己的網站</p>
+  <p class="wd-group en">My Own Site</p>
   <div class="wd-work">
-    <p class="wd-work-name zh">樹根樹洞 The Roots Hollow</p>
-    <p class="wd-work-name en">The Roots Hollow</p>
-    <p class="wd-work-link"><a href="/">therootshollow.com</a></p>
-    <p class="zh">我自己的工作室網站：服務介紹、預約流程、生命靈數小工具。</p>
-    <p class="en">My own studio site: sessions, booking flow, and a numerology mini-tool.</p>
+    <div class="wd-work-body">
+      <p class="wd-work-name zh">樹根樹洞 The Roots Hollow</p>
+      <p class="wd-work-name en">The Roots Hollow</p>
+      <p class="wd-work-link"><a href="/">therootshollow.com</a></p>
+      <p class="zh">就是你現在看到的這個網站：服務介紹、預約流程、生命靈數小工具。</p>
+      <p class="en">The site you are on: sessions, booking flow and a numerology mini-tool.</p>
+    </div>
   </div>
 </section>
 
