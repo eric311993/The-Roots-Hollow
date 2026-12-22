@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>彩虹數字計算器 隱私權政策 · Rainbow Numerology Calculator Privacy Policy</title>
+<meta name="description" content="彩虹數字計算器（iPhone App 與網頁版）的隱私權政策。你輸入的生日、姓名和筆記只存在你自己的裝置裡。">
+<link rel="icon" type="image/png" href="logo.PNG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* 樣式比照彩虹數字計算器：白底窄欄、M PLUS Rounded 1c、彩虹標題、金色重點；深色模式跟著系統 */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f5f5f5;--page:#fff;--t1:#1a1a1a;--t2:#555;--t3:#999;--line:#e8e8e8;--btn:#ddd;--gold:#b8860b;--gold-l:#d4bf87;--gold-bg:#fbf6e9}
+@media(prefers-color-scheme:dark){:root{--bg:#141311;--page:#1c1b19;--t1:#ece7dc;--t2:#bdb6a8;--t3:#8a847a;--line:#34322d;--btn:#4a463f;--gold:#e0b44c;--gold-l:#8f7a45;--gold-bg:#2a2518}}
+body{background:var(--bg);color:var(--t1);font-family:'M PLUS Rounded 1c',sans-serif;font-weight:400;-webkit-font-smoothing:antialiased;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.page{max-width:480px;margin:0 auto;background:var(--page);min-height:100vh}
+@media(max-width:480px){body{background:var(--page)}}
+.header{padding:32px 24px 12px;text-align:center;position:relative}
+.lang-btn{position:absolute;top:32px;left:20px;font:inherit;font-size:12px;color:var(--t3);border:1px solid var(--btn);border-radius:14px;padding:4px 14px;min-width:44px;background:var(--page);cursor:pointer;letter-spacing:.05em}
+.title-sub{display:block;font-size:19px;font-weight:400;letter-spacing:.1em;color:var(--t1);line-height:1.5}
+.doc-title{margin-top:14px;font-size:15px;font-weight:500;letter-spacing:.2em;color:var(--gold)}
+.date{margin-top:4px;font-size:12px;color:var(--t3);letter-spacing:.05em}
+section{padding:8px 24px 8px;font-size:14px;line-height:1.95;color:var(--t2);letter-spacing:.03em}
+.lead{margin:12px 0 8px;padding:14px 16px;border:1px solid var(--gold-l);border-radius:10px;background:var(--gold-bg);color:var(--t1);text-align:center}
+h2{font-size:14px;font-weight:500;letter-spacing:.1em;color:var(--t1);text-align:center;margin:24px 0 10px;padding-top:24px;border-top:1px solid var(--line)}
+p{margin-bottom:10px}
+ul{margin:0 0 10px 1.2em}
+li{margin-bottom:4px}
+li::marker{color:var(--gold-l)}
+a{color:var(--gold)}
+.js section[hidden]{display:none}
+.title-svg{display:block;margin:0 auto}
+.date[hidden],.title-svg[hidden]{display:none}
+footer{padding:28px 20px 32px;margin-top:16px;border-top:1px solid var(--line);text-align:center;font-size:11px;color:#bbb;letter-spacing:.05em}
+footer a{color:inherit;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="header">
+    <button class="lang-btn" id="langBtn" type="button" onclick="setLang(cur==='en'?'zh':'en')">EN</button>
+    <svg class="title-svg" id="tZh" width="130" height="32" viewBox="0 0 130 32"><defs><linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#e74c3c"/><stop offset="20%" stop-color="#e67e22"/><stop offset="40%" stop-color="#f1c40f"/><stop offset="60%" stop-color="#2ecc71"/><stop offset="80%" stop-color="#3498db"/><stop offset="100%" stop-color="#9b59b6"/></linearGradient></defs><text x="50%" y="24" text-anchor="middle" font-family="M PLUS Rounded 1c,sans-serif" font-size="22" font-weight="500" letter-spacing="2" fill="url(#rg)">彩虹數字</text></svg>
+    <svg class="title-svg" id="tEn" width="280" height="32" viewBox="0 0 280 32" hidden><defs><linearGradient id="rge" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#e74c3c"/><stop offset="20%" stop-color="#e67e22"/><stop offset="40%" stop-color="#f1c40f"/><stop offset="60%" stop-color="#2ecc71"/><stop offset="80%" stop-color="#3498db"/><stop offset="100%" stop-color="#9b59b6"/></linearGradient></defs><text x="50%" y="24" text-anchor="middle" font-family="M PLUS Rounded 1c,sans-serif" font-size="22" font-weight="500" letter-spacing="1" fill="url(#rge)">Rainbow Numerology</text></svg>
+    <span class="title-sub" id="tSub">計算器</span>
+    <div class="doc-title" id="tDoc">隱私權政策</div>
+  </div>
+  <section id="secZh" lang="zh-Hant">
+    <p class="date" style="text-align:center">生效日期：2026 年 12 月 22 日</p>
+    <p class="lead">你輸入的生日、姓名和筆記只存在你自己的裝置裡，我們不會收到，也看不到。</p>
+    <p>本政策適用於「彩虹數字計算器」iPhone App 與網頁版（calc.therootshollow.com、calc.trh.nyc），由 The Roots Hollow, Inc.（樹根樹洞）提供。</p>
+
+    <h2>存在你裝置裡的資料</h2>
+    <p>以下資料由你自己輸入，只存在這台裝置（網頁版則存在你使用的瀏覽器）：</p>
+    <ul>
+      <li>你儲存的紀錄：姓名或暱稱、生日與出生時間、英文姓名</li>
+      <li>生命回顧表的填寫內容</li>
+      <li>紀錄的分類，以及深淺色等顯示設定</li>
+    </ul>
+    <p>所有計算都在你的裝置上完成。使用本工具不需要註冊帳號。</p>
+
+    <h2>匯出與分享</h2>
+    <p>只有在你自己按下匯出、截圖或 PDF 時，資料才會離開 App 或網頁。檔案要存到哪裡、傳給誰，都由你決定。</p>
+    <p>匯出的檔案可能包含姓名、生日和筆記，傳給別人前請先確認。如果你開啟了 iCloud 或電腦備份，App 裡的資料也可能包含在你的裝置備份中，由 Apple 依其隱私權政策處理。</p>
+
+    <h2>iPhone App</h2>
+    <p>App 不蒐集任何個人資料，沒有廣告、沒有追蹤，也沒有使用統計工具。App 使用時不會連線到我們或任何第三方的伺服器，字型和程式都內建在 App 裡。</p>
+    <p>如果你在 iPhone 設定裡同意與 App 開發者分享分析資料，Apple 會提供我們匿名、彙總的數字，例如下載次數和當機紀錄。這些資料不包含你在 App 裡輸入的內容，也無法辨識你是誰。</p>
+
+    <h2>網頁版</h2>
+    <p>網頁版使用 Google Analytics 和 Vercel Analytics 了解整體使用情況，例如瀏覽次數、按了哪些按鈕、裝置與瀏覽器類型、大略地區。我們不會把你輸入的生日、姓名或筆記傳給這些服務。</p>
+    <p>Google Analytics 會使用 Cookie，你可以在瀏覽器設定中封鎖或清除。網頁版也會從 Google Fonts、jsDelivr 和 cdnjs 載入字型與程式，這些服務會收到你的 IP 位址等一般連線資訊。</p>
+
+    <h2>外部連結</h2>
+    <p>本工具有連到我們的網站和 Instagram 的連結，網頁版另有 Stripe 贊助頁面。離開本工具後，適用該網站自己的隱私權政策。我們不會取得你的信用卡號碼。</p>
+
+    <h2>刪除資料</h2>
+    <p>你可以隨時在「紀錄」裡刪除單筆紀錄。刪除 App，或清除瀏覽器的網站資料，會移除存在該裝置的全部內容。</p>
+    <p>我們沒有你的資料副本，因此刪除後無法替你復原。需要保留的話，請先匯出備份。</p>
+
+    <h2>兒童</h2>
+    <p>本工具不是專為 13 歲以下兒童設計，我們也不會刻意蒐集兒童的個人資料。家長輸入的孩子生日，同樣只存在家長自己的裝置裡。</p>
+
+    <h2>政策更新</h2>
+    <p>內容如有變更，我們會更新這一頁與上方的生效日期。</p>
+
+    <h2>聯絡我們</h2>
+    <p>對隱私權有任何問題，請來信：<a href="mailto:info@therootshollow.com">info@therootshollow.com</a></p>
+  </section>
+
+  <section id="secEn" lang="en">
+    <p class="date" style="text-align:center">Effective date: December 22, 2026</p>
+    <p class="lead">The birthdays, names and notes you enter are stored only on your own device. We never receive or see them.</p>
+    <p>This policy covers the Rainbow Numerology Calculator (彩虹數字計算器) iPhone app and its web version (calc.therootshollow.com and calc.trh.nyc), provided by The Roots Hollow, Inc.</p>
+
+    <h2>Data stored on your device</h2>
+    <p>You enter the following yourself. It stays on this device or, for the web version, in the browser you use:</p>
+    <ul>
+      <li>Records you save: name or nickname, date and time of birth, English name</li>
+      <li>What you write in the Life Review</li>
+      <li>Record categories, and display settings such as light or dark mode</li>
+    </ul>
+    <p>All calculations run on your device. No account is needed.</p>
+
+    <h2>Exporting and sharing</h2>
+    <p>Your data leaves the app or web page only when you choose to export records, take a screenshot or create a PDF. You decide where the file is saved and who receives it.</p>
+    <p>Exported files may contain names, birthdays and notes, so please check them before sharing. If you use iCloud or computer backups, app data may also be included in your device backup. Apple handles iCloud backups under its own privacy policy.</p>
+
+    <h2>iPhone app</h2>
+    <p>The app collects no personal data. It has no ads, no tracking and no usage analytics. The app does not connect to our servers or any third-party server while you use it; its fonts and code are built in.</p>
+    <p>If you choose in your iPhone settings to share analytics with app developers, Apple gives us anonymous, aggregated figures such as download counts and crash reports. These never include what you enter in the app and cannot identify you.</p>
+
+    <h2>Web version</h2>
+    <p>The web version uses Google Analytics and Vercel Analytics to understand overall usage, such as page views, buttons clicked, device and browser type, and approximate region. We do not send the birthdays, names or notes you enter to these services.</p>
+    <p>Google Analytics uses cookies, which you can block or clear in your browser settings. The web version also loads fonts and code from Google Fonts, jsDelivr and cdnjs. These services receive standard connection information such as your IP address.</p>
+
+    <h2>External links</h2>
+    <p>We link to our website and Instagram, and the web version also links to a Stripe page for tips. Once you leave the calculator, that site’s own privacy policy applies. We never receive your card number.</p>
+
+    <h2>Deleting your data</h2>
+    <p>You can delete any record at any time under Records. Deleting the app, or clearing the site data in your browser, removes everything stored on that device.</p>
+    <p>We hold no copy of your data, so we cannot restore it after deletion. To keep it, export a backup first.</p>
+
+    <h2>Children</h2>
+    <p>The calculator is not directed to children under 13, and we do not knowingly collect personal data from children. A child’s birthday entered by a parent also stays only on the parent’s device.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If this policy changes, we will update this page and the effective date above.</p>
+
+    <h2>Contact</h2>
+    <p>For any privacy question, please write to: <a href="mailto:info@therootshollow.com">info@therootshollow.com</a></p>
+  </section>
+  <footer>© 2026 The Roots Hollow, Inc. · <a href="https://www.therootshollow.com">www.therootshollow.com</a></footer>
+</div>
+<script>
+// 中英切換：網址加 #en 直接顯示英文（App 英文介面的連結會帶 #en）；沒有 JavaScript 時兩種語言都顯示
+document.documentElement.classList.add('js');
+var cur='zh';
+function setLang(l){
+  cur=l; var en=l==='en';
+  document.getElementById('secZh').hidden=en; document.getElementById('secEn').hidden=!en;
+  document.getElementById('tZh').toggleAttribute('hidden',en); document.getElementById('tEn').toggleAttribute('hidden',!en); // SVG 沒有 hidden 屬性，要用 attribute
+  document.getElementById('tSub').textContent=en?'Calculator':'計算器';
+  document.getElementById('tDoc').textContent=en?'Privacy Policy':'隱私權政策';
+  document.getElementById('langBtn').textContent=en?'中文':'EN';
+  document.documentElement.lang=en?'en':'zh-Hant';
+  if(history.replaceState) history.replaceState(null,'',en?'#en':location.pathname+location.search);
+}
+setLang(location.hash==='#en'?'en':'zh');
+</script>
+</body>
+</html>
