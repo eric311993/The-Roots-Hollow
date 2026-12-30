@@ -135,23 +135,35 @@ function question(q, n) {
 // ── 可預約時段：跟 code.gs 拿日曆上的空檔；拿不到、沒有空檔，或客人想自己填，就改成日期和時間兩格 ──
 const F = { at: 0, list: null }; // list：[[開始, 結束], …]，空陣列就是沒有空檔
 const HALF = 30 * 6e4, TZ = 'America/New_York';
-const stamp = ms => new Date(ms).toLocaleString('sv', { timeZone: TZ, dateStyle: 'short', timeStyle: 'short' }); // 2027-01-05 14:30，交回表單的格式
+const HERE = Intl.DateTimeFormat().resolvedOptions().timeZone; // 客人那邊的時區：畫面顯示他的時間，交回表單的一律是紐約時間
+const stamp = (ms, timeZone = TZ) => new Date(ms).toLocaleString('sv', { timeZone, dateStyle: 'short', timeStyle: 'short' }); // 2027-01-05 14:30
 const dayOf = (ms, timeZone = TZ) => new Date(ms).toLocaleDateString(lang === 'en' ? 'en-US' : 'zh-TW', { timeZone, month: 'numeric', day: 'numeric', weekday: 'short' });
-const timeOf = (ms, timeZone = TZ) => new Date(ms).toLocaleTimeString(lang === 'en' ? 'en-US' : 'zh-TW', { timeZone, hour: 'numeric', minute: '2-digit' });
+const timeOf = (ms, timeZone = TZ) => {
+  if (lang === 'en') return new Date(ms).toLocaleTimeString('en-US', { timeZone, hour: 'numeric', minute: '2-digit' });
+  const [h, m] = stamp(ms, timeZone).slice(11).split(':'); // 半夜寫「凌晨12:00」，不寫「上午12:00」
+  return (h < 5 ? '凌晨' : h < 12 ? '上午' : h < 13 ? '中午' : h < 18 ? '下午' : '晚上') + (h % 12 || 12) + ':' + m;
+};
 
 function slots(q, get, set, el) {
   const box = $('div', { className: 'slots' });
   const length = () => { const v = S.a[q.service]; return v == null ? 0 : +((v.other ?? v).match(/(\d+) mins/) || [])[1] || 60; };
   const say = s => $('p', { className: 'note ' + en(L(s)), textContent: L(s) });
   let mins = length(), day;
-  const link = (s, manual) => $('button', { type: 'button', className: 'link', textContent: L(s), onclick: () => { S.manual = manual; S.slot = false; set(''); draw(); } });
+  const link = (s, manual) => $('button', { type: 'button', className: 'link', textContent: L(s), onclick: () => { S.manual = manual; S.slot = false; S.hand = ''; set(''); draw(); } });
 
+  const chosen = ms => {
+    const at = z => dayOf(ms, z) + ' ' + timeOf(ms, z), ny = at(TZ), local = at(HERE) === ny ? '' : at(HERE);
+    return $('p', { className: 'chosen' + (lang === 'en' ? ' e' : ''), textContent: lang === 'en'
+      ? 'You chose ' + (local ? local + ' your time (' + ny + ' in New York).' : ny + '.') : '你選了 ' + (local ? local + '，紐約是 ' : '') + ny + '。' });
+  };
   const byHand = () => {
-    const [d, t] = (get() || ' ').split(' ');
+    const [d, t] = (S.hand || ' ').split(' '), out = $('div');
+    const show = () => { const ms = /-\d\d \d\d:/.test(S.hand) && Date.parse(S.hand.replace(' ', 'T')); out.replaceChildren(...(ms ? [chosen(ms)] : [])); return ms; };
     const date = $('input', { type: 'date', value: d }), time = $('input', { type: 'time', value: t });
-    date.oninput = time.oninput = () => { S.slot = false; set((date.value + ' ' + time.value).trim()); };
-    box.append(say('請留下你方便的日期和時間（紐約時間），我們再跟你確認。｜Leave a date and time that works for you (New York time), and we will confirm with you.'),
-      $('div', { className: 'two' }, $('label', {}, L('日期｜Date'), date), $('label', {}, L('時間｜Time'), time)));
+    date.oninput = time.oninput = () => { S.slot = false; S.hand = (date.value + ' ' + time.value).trim(); const ms = show(); set(ms ? stamp(ms) : S.hand); };
+    box.append(say('請留下你方便的日期和時間（你所在地的時間），我們再跟你確認。｜Leave a date and time that works for you (your local time), and we will confirm with you.'),
+      $('div', { className: 'two' }, $('label', {}, L('日期｜Date'), date), $('label', {}, L('時間｜Time'), time)), out);
+    show();
     if (F.list && F.list.length) box.append(link('看可預約時段｜See open times', false));
   };
   const draw = () => {
@@ -162,23 +174,22 @@ function slots(q, get, set, el) {
     const starts = F.list.flatMap(([s, t]) => { const a = []; for (let x = Math.ceil(s / HALF) * HALF; x + mins * 6e4 <= t; x += HALF) a.push(x); return a; });
     const picked = S.slot ? starts.find(x => stamp(x) === get()) : null;
     if (picked == null && get()) { S.slot = false; set(''); } // 換了服務，或這個時間已經沒有了
-    const days = [...new Set(starts.map(x => stamp(x).slice(0, 10)))];
-    if (picked != null && !day) day = stamp(picked).slice(0, 10);
+    const abroad = starts.some(x => stamp(x, HERE) !== stamp(x)), date = x => stamp(x, HERE).slice(0, 10);
+    const days = [...new Set(starts.map(date))];
+    if (picked != null && !day) day = date(picked);
     if (!days.includes(day)) day = days[0];
     const b = (label, on, onclick) => { const x = $('button', { type: 'button', textContent: label, onclick }); x.setAttribute('aria-pressed', on); return x; };
-    const first = d => starts.find(x => stamp(x).startsWith(d));
     if (!days.length) box.append(say('這個服務最近沒有夠長的空檔。｜There is no open time long enough for this service right now.'));
     else box.append(
       say('點一個你方便的時間，送出後我們會先替你留著，再跟你確認。｜Choose a time that works for you. We will hold it once you submit, then confirm with you.'),
-      $('div', { className: 'pick' }, ...days.map(d => b(dayOf(first(d)), d === day, () => { day = d; draw(); }))),
-      $('div', { className: 'pick times' }, ...starts.filter(x => stamp(x).startsWith(day)).map(x => b(timeOf(x), x === picked, () => { S.slot = true; set(stamp(x)); draw(); }))),
-      say('以上都是紐約時間。｜All times are New York time.'));
-    if (picked != null) {
-      const here = Intl.DateTimeFormat().resolvedOptions().timeZone, at = z => dayOf(picked, z) + ' ' + timeOf(picked, z);
-      const mine = at(TZ), local = at(here) === mine ? '' : at(here);
-      box.append($('p', { className: 'chosen' + (lang === 'en' ? ' e' : ''), textContent: lang === 'en'
-        ? 'You chose ' + mine + (local ? ' (' + local + ' your time).' : '.') : '你選了 ' + mine + (local ? '，你那邊是 ' + local : '') + '。' }));
-    }
+      $('div', { className: 'pick' }, ...days.map(d => b(dayOf(starts.find(x => date(x) === d), HERE), d === day, () => { day = d; draw(); }))),
+      $('div', { className: 'pick times' }, ...starts.filter(x => date(x) === day).map(x => {
+        const one = b(timeOf(x, HERE), x === picked, () => { S.slot = true; set(stamp(x)); draw(); });
+        if (abroad) one.append($('small', { textContent: (lang === 'en' ? 'NY ' : '紐約 ') + timeOf(x) }));
+        return one;
+      })),
+      say(abroad ? '大字是你所在地的時間，小字是紐約時間。｜Large: your local time. Small: New York time.' : '以上都是紐約時間。｜All times are New York time.'));
+    if (picked != null) box.append(chosen(picked));
     box.append(link('都不方便？自己填時間｜None of these work? Enter a time', true));
   };
   el.refresh = () => { if (length() !== mins) { mins = length(); if (!S.manual) draw(); } };
