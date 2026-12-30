@@ -121,7 +121,7 @@ function question(q, n) {
     el.append(box, $('div', { className: 'ends' }, $('span', { textContent: L(q.ends[0]) }), $('span', { textContent: L(q.ends[1]) })));
   } else if (q.type === 'grid') {
     q.rows.forEach((r, i) => el.append($('fieldset', { className: 'row' }, $('legend', { className: 't', textContent: L(r) }),
-      ...options({ type: 'check', options: q.options }, name + '-' + i, () => (get() || {})[r], v => set({ ...get(), [r]: v })))));
+      ...options({ type: 'radio', options: q.options }, name + '-' + i, () => (get() || {})[r], v => set({ ...get(), [r]: [v] })))));
   } else {
     el.append(...options(q, name, get, set));
   }
