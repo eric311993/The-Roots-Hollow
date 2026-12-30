@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500&family=LXGW+WenKai+TC:wght@400&family=Caveat:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="forms.css">
+<style>.end .q { display:block; margin-top:1.4rem; padding-bottom:.4rem; text-align:left; } .end .note { text-align:left; }</style>
 </head>
 <body>
 <nav class="nav"><a href="./">樹根樹洞 <img src="img/logo-192.webp" alt=""> <b>The Roots Hollow</b></a></nav>
@@ -29,17 +30,26 @@ const SAY = {
 };
 const main = document.querySelector('main'), id = location.hash.slice(1);
 const add = (tag, text, cls = '') => main.appendChild(Object.assign(document.createElement(tag), { textContent: text, className: cls }));
+let seen = {}, words = ''; // words：你自己寫的話，會放進確認信；沒寄成功也還在
 async function go(send) {
   main.replaceChildren();
   add('p', send ? '寄出中…' : '讀取中…');
   let r = {};
-  try { r = await (await fetch(send ? API : API + '?booking=' + encodeURIComponent(id), send ? { method: 'POST', body: JSON.stringify({ confirm: id }) } : {})).json(); } catch (e) {}
+  try { r = await (await fetch(send ? API : API + '?booking=' + encodeURIComponent(id), send ? { method: 'POST', body: JSON.stringify({ confirm: id, words }) } : {})).json(); } catch (e) {}
   main.replaceChildren();
-  const [title, text] = SAY[r.state] || (send ? ['沒有確認成功', '請重新打開這個連結，看看有沒有寄出去。' + (r.why ? '原因：' + r.why : '')] : ['現在讀不到', '請等一下再打開一次。']);
+  const [title, text] = SAY[r.state] || (send ? ['沒有確認成功', '請再按一次。已經寄出的不會重寄。' + (r.why ? '原因：' + r.why : '')] : ['現在讀不到', '請等一下再打開一次。']);
+  if (r.service) seen = r;
   add('h2', title);
   add('p', text, 'lead');
-  if (r.service) [r.service, ...r.time.split('／')].forEach(t => add('p', t));
-  if (r.state === 'wait') { const box = add('div', '', 'btns'), b = document.createElement('button'); b.className = 'go'; b.textContent = '確認預約'; b.onclick = () => go(true); box.append(b); }
+  if (seen.service) [seen.service, ...seen.time.split('／')].forEach(t => add('p', t));
+  if (r.state !== 'wait' && (r.state || !send)) return;
+  if (seen.box) {
+    const q = add('label', '', 'q'), area = document.createElement('textarea');
+    q.append(Object.assign(document.createElement('span'), { className: 't', textContent: '想跟客人說的話（可以不填）' }), area);
+    Object.assign(area, { value: words, maxLength: 2000, oninput: () => { words = area.value; } });
+    add('p', '會放在確認信裡，服務和時間的上面。', 'note');
+  }
+  add('div', '', 'btns').append(Object.assign(document.createElement('button'), { className: 'go', textContent: '確認預約', onclick: () => go(true) }));
 }
 go(false);
 </script>
