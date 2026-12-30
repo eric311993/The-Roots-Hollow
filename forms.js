@@ -133,8 +133,8 @@ function question(q, n) {
 }
 
 // ── 可預約時段：跟 code.gs 拿日曆上的空檔；拿不到、沒有空檔，或客人想自己填，就改成日期和時間兩格 ──
-const F = { at: 0, list: null }; // list：[[開始, 結束], …]，空陣列就是沒有空檔
-const HALF = 30 * 6e4, TZ = 'America/New_York';
+const F = { at: 0, list: null }; // list：[[開始, 結束], …]，一段就是一場，只從開頭開始；空陣列就是沒有空檔
+const TZ = 'America/New_York';
 const HERE = Intl.DateTimeFormat().resolvedOptions().timeZone; // 客人那邊的時區：畫面顯示他的時間，存進試算表的一律是紐約時間
 const stamp = (ms, timeZone = TZ) => new Date(ms).toLocaleString('sv', { timeZone, dateStyle: 'short', timeStyle: 'short' }); // 2027-01-05 14:30
 const dayOf = (ms, timeZone = TZ) => new Date(ms).toLocaleDateString(lang === 'en' ? 'en-US' : 'zh-TW', { timeZone, month: 'numeric', day: 'numeric', weekday: 'short' });
@@ -171,7 +171,7 @@ function slots(q, get, set, el) {
     if (!F.list) return box.append(say('正在讀取空檔…｜Loading open times…'));
     if (S.manual || !F.list.length) return byHand();
     if (!mins) return box.append(say('先選上面的服務方案，就會看到空檔。｜Choose a service above to see open times.'));
-    const starts = F.list.flatMap(([s, t]) => { const a = []; for (let x = Math.ceil(s / HALF) * HALF; x + mins * 6e4 <= t; x += HALF) a.push(x); return a; });
+    const starts = F.list.filter(([s, t]) => s + mins * 6e4 <= t).map(([s]) => s);
     const picked = S.slot ? starts.find(x => stamp(x) === get()) : null;
     if (picked == null && get()) { S.slot = false; set(''); } // 換了服務，或這個時間已經沒有了
     const abroad = starts.some(x => stamp(x, HERE) !== stamp(x)), date = x => stamp(x, HERE).slice(0, 10);
