@@ -90,12 +90,13 @@ function options(q, name, get, set) {
   return box;
 }
 
+const asked = q => !q.when || q.when(S.a); // 有些題目要看前面怎麼答才出現；沒出現的不檢查、也不送
 function question(q, n) {
-  if (q.type === 'info') return $('div', { className: 'info' }, $('h3', { textContent: L(q.title) }), q.help ? text(q.help) : null);
+  if (q.type === 'info') return $('div', { className: 'info', hidden: !asked(q) }, $('h3', { textContent: L(q.title) }), q.help ? text(q.help) : null);
   const get = () => S.a[q.title], set = v => { S.a[q.title] = v; save(); el.classList.remove('bad'); };
   const single = q.type === 'text' || q.type === 'long' || q.type === 'date';
   const title = $(single ? 'label' : 'legend', { className: 't ' + en(L(q.title)) }, L(q.title), q.required ? $('span', { className: 'req', textContent: ' *' }) : null);
-  const el = $(single ? 'div' : 'fieldset', { className: 'q' }, title, q.help ? text(q.help) : null);
+  const el = $(single ? 'div' : 'fieldset', { className: 'q', hidden: !asked(q) }, title, q.help ? text(q.help) : null);
   const name = 'q' + n;
 
   if (single) {
@@ -124,6 +125,7 @@ function question(q, n) {
   }
   el.append($('p', { className: 'err', role: 'alert' }));
   el.check = () => {
+    if (!asked(q)) return true;
     const msg = L(problem(q, get()));
     el.classList.toggle('bad', !!msg);
     el.querySelector(':scope > .err').textContent = msg;
@@ -214,7 +216,7 @@ function show(page, move = true) {
   const p = FORM.pages[page], last = page === FORM.pages.length - 1;
   const head = heading(page ? 'h2' : 'h1', p.title);
   const items = (p.items || []).map(question);
-  main.onchange = () => items.forEach(i => i.refresh && i.refresh()); // 換了服務，空檔要跟著變
+  main.onchange = () => items.forEach((el, i) => { el.hidden = !asked(p.items[i]); if (el.refresh) el.refresh(); }); // 換了服務，空檔要跟著變
   const go = $('button', { type: 'button', className: 'go', textContent: L(last ? '送出｜Submit' : page ? '下一頁｜Next' : '開始｜Start') });
   const back = page ? $('button', { type: 'button', textContent: L('上一頁｜Back'), onclick: () => show(page - 1) }) : null;
   go.onclick = () => {
@@ -240,7 +242,7 @@ async function send(go, back) {
   go.disabled = back.disabled = true;
   go.textContent = L('送出中…｜Sending…');
   const a = FORM.pages.flatMap(p => p.items || []).filter(q => q.type !== 'info')
-    .map(q => [q.title, S.a[q.title] ?? '']); // 沒填的也送，試算表的欄位才會照題目順序
+    .map(q => [q.title, asked(q) ? S.a[q.title] ?? '' : '']); // 沒填的也送，試算表的欄位才會照題目順序
   try {
     const r = await fetch(API, {
       method: 'POST',  // 不要加 Content-Type，不然瀏覽器會擋

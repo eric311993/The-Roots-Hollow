@@ -18,7 +18,7 @@
 <main><noscript>請開啟 JavaScript 才能填寫。Please enable JavaScript.</noscript></main>
 <label class="trap" aria-hidden="true">Website<input id="site" tabindex="-1" autocomplete="off"></label>
 <script>
-// 要改題目、選項，改這裡就好
+// 要改題目、選項，改這裡就好。when：答了什麼才會出現
 const FORM = {
   id: 'feedback',
   end: { title: '感謝回饋｜Thank You for Your Feedback', text: `謝謝你願意撥冗回顧並分享這段經驗。
@@ -50,6 +50,15 @@ Thank you for completing this hypnosis / inner exploration session.
 Your feedback will be used solely for service improvement and professional reflection. All responses are anonymous unless you choose to leave your contact information.` },
 
     { title: '整體體驗｜Overall Experience', items: [
+      { type: 'radio', other: true, title: `這次體驗的是哪一項服務？（選填）
+Which service did you have? (Optional)`, options: [
+        '整合式催眠深層探索｜Integrated Inner Work',
+        '內在小屋探索｜Inner House Exploration',
+        '時間回溯探索｜Timeline Regression',
+        '內在小孩療癒｜Inner Child Healing',
+        '正念式催眠放鬆｜Hypnotic Mindful Relaxation',
+        '生命藍圖解讀｜Life Chart Reading',
+        '海外遠距方案｜Overseas Remote Session'] },
       { type: 'scale', required: true, ends: ['最低｜Lowest', '最高｜Highest'], title: `整體而言，你給這次來訪體驗的評分是？
 Overall, how would you rate your experience of this session?` },
       { type: 'check', required: true, other: true, title: `在來訪的過程中，你當時的感受比較接近以下哪些？
@@ -92,7 +101,8 @@ Which parts of the session felt helpful or meaningful to you?`, options: [
         '時間回溯｜Timeline or regression exploration',
         '與內在智慧的對話｜Inner wisdom dialogue',
         '會談結束前的整理與整合｜Closing reflection / integration',
-        '整體過程（很難只選某一部分）｜The overall process rather than a specific part'] },
+        '整體過程（很難只選某一部分）｜The overall process rather than a specific part',
+        '不適用｜Not applicable'] },
       { type: 'long', title: `如果願意，也歡迎簡單分享原因。
 If you wish, feel free to briefly share what stood out.` }
     ] },
@@ -114,10 +124,13 @@ How did you feel transitioning back after the session?`, options: [
         '平穩、被好好帶回來｜Grounded and well guided back',
         '尚可，但需要一點時間｜Okay, but needed some time',
         '有點慌神或疲累｜Somewhat spaced-out or tired',
-        '有些混亂或不安｜Confused or uneasy'] },
+        '有些混亂或不安｜Confused or uneasy',
+        '不適用｜Not applicable'] },
       { type: 'radio', required: true, title: `你是否清楚接下來可以如何照顧自己、整合這次經驗？
 Do you feel clear about how to take care of yourself and integrate this experience afterward?`, options: [
-        '是，很清楚｜Yes, very clear', '大致知道｜Somewhat clear', '不太清楚｜Not very clear', '沒有被說明｜Not explained'] }
+        '是，很清楚｜Yes, very clear', '大致知道｜Somewhat clear', '不太清楚｜Not very clear', '沒有被說明｜Not explained'] },
+      { type: 'long', title: `關於照顧自己，你還想知道什麼？（選填）
+What else would you like to know about taking care of yourself? (Optional)`, when: a => Object.entries(a).some(([q, v]) => q.startsWith('你是否清楚接下來') && !/^是/.test(v)) }
     ] },
 
     { title: '整體回饋與建議｜Overall Feedback', items: [
