@@ -107,10 +107,7 @@ function question(q, n) {
     title.htmlFor = name;
     el.append(f);
   } else if (q.type === 'datetime') {
-    const [d, t] = (get() || ' ').split(' ');
-    const date = $('input', { type: 'date', value: d }), time = $('input', { type: 'time', value: t });
-    date.oninput = time.oninput = () => set((date.value + ' ' + time.value).trim());
-    el.append($('div', { className: 'two' }, $('label', {}, L('日期｜Date'), date), $('label', {}, L('時間｜Time'), time)));
+    el.append(slots(q, get, set, el));
   } else if (q.type === 'scale') {
     const box = $('div', { className: 'scale' });
     for (let i = 1; i <= 7; i++) {
@@ -135,6 +132,64 @@ function question(q, n) {
   return el;
 }
 
+// ── 可預約時段：跟 code.gs 拿日曆上的空檔；拿不到、沒有空檔，或客人想自己填，就改成日期和時間兩格 ──
+const F = { at: 0, list: null }; // list：[[開始, 結束], …]，空陣列就是沒有空檔
+const HALF = 30 * 6e4, TZ = 'America/New_York';
+const stamp = ms => new Date(ms).toLocaleString('sv', { timeZone: TZ, dateStyle: 'short', timeStyle: 'short' }); // 2027-01-05 14:30，交回表單的格式
+const dayOf = (ms, timeZone = TZ) => new Date(ms).toLocaleDateString(lang === 'en' ? 'en-US' : 'zh-TW', { timeZone, month: 'numeric', day: 'numeric', weekday: 'short' });
+const timeOf = (ms, timeZone = TZ) => new Date(ms).toLocaleTimeString(lang === 'en' ? 'en-US' : 'zh-TW', { timeZone, hour: 'numeric', minute: '2-digit' });
+
+function slots(q, get, set, el) {
+  const box = $('div', { className: 'slots' });
+  const length = () => { const v = S.a[q.service]; return v == null ? 0 : +((v.other ?? v).match(/(\d+) mins/) || [])[1] || 60; };
+  const say = s => $('p', { className: 'note ' + en(L(s)), textContent: L(s) });
+  let mins = length(), day;
+  const link = (s, manual) => $('button', { type: 'button', className: 'link', textContent: L(s), onclick: () => { S.manual = manual; S.slot = false; set(''); draw(); } });
+
+  const byHand = () => {
+    const [d, t] = (get() || ' ').split(' ');
+    const date = $('input', { type: 'date', value: d }), time = $('input', { type: 'time', value: t });
+    date.oninput = time.oninput = () => { S.slot = false; set((date.value + ' ' + time.value).trim()); };
+    box.append(say('請留下你方便的日期和時間（紐約時間），我們再跟你確認。｜Leave a date and time that works for you (New York time), and we will confirm with you.'),
+      $('div', { className: 'two' }, $('label', {}, L('日期｜Date'), date), $('label', {}, L('時間｜Time'), time)));
+    if (F.list && F.list.length) box.append(link('看可預約時段｜See open times', false));
+  };
+  const draw = () => {
+    box.replaceChildren();
+    if (!F.list) return box.append(say('正在讀取空檔…｜Loading open times…'));
+    if (S.manual || !F.list.length) return byHand();
+    if (!mins) return box.append(say('先選上面的服務方案，就會看到空檔。｜Choose a service above to see open times.'));
+    const starts = F.list.flatMap(([s, t]) => { const a = []; for (let x = Math.ceil(s / HALF) * HALF; x + mins * 6e4 <= t; x += HALF) a.push(x); return a; });
+    const picked = S.slot ? starts.find(x => stamp(x) === get()) : null;
+    if (picked == null && get()) { S.slot = false; set(''); } // 換了服務，或這個時間已經沒有了
+    const days = [...new Set(starts.map(x => stamp(x).slice(0, 10)))];
+    if (picked != null && !day) day = stamp(picked).slice(0, 10);
+    if (!days.includes(day)) day = days[0];
+    const b = (label, on, onclick) => { const x = $('button', { type: 'button', textContent: label, onclick }); x.setAttribute('aria-pressed', on); return x; };
+    const first = d => starts.find(x => stamp(x).startsWith(d));
+    if (!days.length) box.append(say('這個服務最近沒有夠長的空檔。｜There is no open time long enough for this service right now.'));
+    else box.append(
+      say('點一個你方便的時間，送出後我們會先替你留著，再跟你確認。｜Choose a time that works for you. We will hold it once you submit, then confirm with you.'),
+      $('div', { className: 'pick' }, ...days.map(d => b(dayOf(first(d)), d === day, () => { day = d; draw(); }))),
+      $('div', { className: 'pick times' }, ...starts.filter(x => stamp(x).startsWith(day)).map(x => b(timeOf(x), x === picked, () => { S.slot = true; set(stamp(x)); draw(); }))),
+      say('以上都是紐約時間。｜All times are New York time.'));
+    if (picked != null) {
+      const here = Intl.DateTimeFormat().resolvedOptions().timeZone, at = z => dayOf(picked, z) + ' ' + timeOf(picked, z);
+      const mine = at(TZ), local = at(here) === mine ? '' : at(here);
+      box.append($('p', { className: 'chosen' + (lang === 'en' ? ' e' : ''), textContent: lang === 'en'
+        ? 'You chose ' + mine + (local ? ' (' + local + ' your time).' : '.') : '你選了 ' + mine + (local ? '，你那邊是 ' + local : '') + '。' }));
+    }
+    box.append(link('都不方便？自己填時間｜None of these work? Enter a time', true));
+  };
+  el.refresh = () => { if (length() !== mins) { mins = length(); if (!S.manual) draw(); } };
+  if (Date.now() - F.at > 3e5) {
+    F.at = Date.now(); F.list = null;
+    fetch(API + '?slots=1', { signal: AbortSignal.timeout(20000) }).then(r => r.json()).then(r => r.free || [], () => []).then(list => { F.list = list; draw(); });
+  }
+  draw();
+  return box;
+}
+
 function problem(q, v) {
   const list = [].concat(v ?? []);
   const empty = q.type === 'grid' ? !q.rows.every(r => v && v[r] && v[r].length) : !list.length || String(list[0]).trim() === '';
@@ -152,6 +207,7 @@ function show(page, move = true) {
   const p = FORM.pages[page], last = page === FORM.pages.length - 1;
   const head = heading(page ? 'h2' : 'h1', p.title);
   const items = (p.items || []).map(question);
+  main.onchange = () => items.forEach(i => i.refresh && i.refresh()); // 換了服務，空檔要跟著變
   const go = $('button', { type: 'button', className: 'go', textContent: L(last ? '送出｜Submit' : page ? '下一頁｜Next' : '開始｜Start') });
   const back = page ? $('button', { type: 'button', textContent: L('上一頁｜Back'), onclick: () => show(page - 1) }) : null;
   go.onclick = () => {
@@ -181,10 +237,12 @@ async function send(go, back) {
   try {
     const r = await fetch(API, {
       method: 'POST',  // 不要加 Content-Type，不然瀏覽器會擋
-      body: JSON.stringify({ form: FORM.id, id: S.id, site: document.getElementById('site').value, a }),
+      body: JSON.stringify({ form: FORM.id, id: S.id, slot: !!S.slot, site: document.getElementById('site').value, a }),
       signal: AbortSignal.timeout(60000)
     });
-    if (!(await r.json()).ok) throw 0;
+    const got = await r.json();
+    if (got.taken) return again();
+    if (!got.ok) throw 0;
     try { sessionStorage.removeItem(KEY); } catch (e) {}
     view = () => main.replaceChildren($('div', { className: 'end' }, heading('h2', FORM.end.title), text(FORM.end.text, 'lead'),
       $('a', { href: lang === 'en' ? './?lang=en' : './', textContent: L('回到樹洞｜Back to the hollow') })));
@@ -195,6 +253,16 @@ async function send(go, back) {
     const fail = $('div', { className: 'fail', role: 'alert' }, text('還沒有送出成功，你填的內容都還在。請確認網路後再送一次；重送不會變成兩份。\n還是不行的話，請寫信到 eric.hypnotist@gmail.com。\n\nNot sent yet. Your answers are still here. Please check your connection and try again; it will not be sent twice.\nIf it still fails, email eric.hypnotist@gmail.com.'));
     main.append(fail); fail.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
+}
+
+// 送出前，這個時間剛好被別人訂走
+function again() {
+  const at = FORM.pages.findIndex(p => (p.items || []).some(q => q.type === 'datetime'));
+  S.a[FORM.pages[at].items.find(q => q.type === 'datetime').title] = ''; S.slot = false; F.at = 0;
+  show(at);
+  const box = main.querySelector('.slots');
+  box.before($('p', { className: 'gone', role: 'alert', textContent: L('這個時間剛剛被訂走了，請再選一個。你填的其他內容都還在。｜That time was just taken. Please choose another. Your other answers are still here.') }));
+  box.parentNode.scrollIntoView({ block: 'start' });
 }
 
 // 網址後面加 ?check：和 Google 表單比對題目、選項，不會送出回覆

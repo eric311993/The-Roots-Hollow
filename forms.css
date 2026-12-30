@@ -50,6 +50,16 @@ h2 { font-size:1.4rem; margin-bottom:1rem; }
 .o input { flex:none; width:18px; height:18px; margin-top:.3em; accent-color:var(--moss); }
 .o.other { display:block; }
 .o.other .o { min-height:36px; }
+.note { font-size:.88em; color:var(--ink-mid); line-height:1.7; }
+.note + .pick, .note + .two { margin-top:.6rem; }
+.pick { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:.8rem; }
+.pick button { flex:none; min-height:44px; padding:0 .8rem; font-size:1em; letter-spacing:0; color:var(--ink); }
+.pick button[aria-pressed=true] { background:var(--moss); border-color:var(--moss); color:#fff; }
+.times { display:grid; grid-template-columns:repeat(auto-fill,minmax(5.6em,1fr)); padding-top:.8rem; border-top:1px dashed var(--rule); }
+.times button { padding:0; }
+.chosen { margin:.4rem 0; }
+.gone { color:var(--warn); margin-bottom:.6rem; }
+button.link { min-height:44px; border:0; padding:0; font-size:.95em; letter-spacing:0; text-decoration:underline; text-underline-offset:.3em; color:var(--moss); }
 .scale { display:grid; grid-template-columns:repeat(7,1fr); gap:.3rem; }
 .scale label { display:flex; flex-direction:column; align-items:center; padding:.5rem 0; cursor:pointer; }
 .scale input { width:20px; height:20px; accent-color:var(--moss); }
