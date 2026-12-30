@@ -1,5 +1,5 @@
 // 樹根樹洞｜問卷共用程式（booking.html、feedback.html）
-// 題目寫在各自的網頁裡，文字要和 Google 表單一樣，答案才交得回去。
+// 題目寫在各自的網頁裡，答案由 code.gs 存進試算表。
 const API = 'https://script.google.com/macros/s/AKfycby7YI5w8AtgKVItw2UH76130mOvkxk8X0c1YN-EtnwPrr9K6RkOKNbRrpQKaT0P8QQ-/exec';  // Apps Script 的網址
 
 const $ = (tag, props = {}, ...kids) => {
@@ -16,7 +16,7 @@ let S = { id: newId(), page: 0, a: {} };
 try { S = JSON.parse(sessionStorage.getItem(KEY)) || S; } catch (e) {}
 const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
-// ── 語言：一次只顯示一種；送出的答案還是表單原本的完整文字 ──
+// ── 語言：一次只顯示一種；送出的答案是中英並列的完整文字 ──
 let lang = /[?&]lang=en/.test(location.search) ? 'en' : 'zh', view;
 const cjk = /[\u3400-\u9fff]/;
 const en = s => cjk.test(s) ? '' : 'e'; // 整句英文：Caveat 字小，字級要大一點
@@ -135,7 +135,7 @@ function question(q, n) {
 // ── 可預約時段：跟 code.gs 拿日曆上的空檔；拿不到、沒有空檔，或客人想自己填，就改成日期和時間兩格 ──
 const F = { at: 0, list: null }; // list：[[開始, 結束], …]，空陣列就是沒有空檔
 const HALF = 30 * 6e4, TZ = 'America/New_York';
-const HERE = Intl.DateTimeFormat().resolvedOptions().timeZone; // 客人那邊的時區：畫面顯示他的時間，交回表單的一律是紐約時間
+const HERE = Intl.DateTimeFormat().resolvedOptions().timeZone; // 客人那邊的時區：畫面顯示他的時間，存進試算表的一律是紐約時間
 const stamp = (ms, timeZone = TZ) => new Date(ms).toLocaleString('sv', { timeZone, dateStyle: 'short', timeStyle: 'short' }); // 2027-01-05 14:30
 const dayOf = (ms, timeZone = TZ) => new Date(ms).toLocaleDateString(lang === 'en' ? 'en-US' : 'zh-TW', { timeZone, month: 'numeric', day: 'numeric', weekday: 'short' });
 const timeOf = (ms, timeZone = TZ) => {
@@ -240,7 +240,7 @@ async function send(go, back) {
   go.disabled = back.disabled = true;
   go.textContent = L('送出中…｜Sending…');
   const a = FORM.pages.flatMap(p => p.items || []).filter(q => q.type !== 'info')
-    .map(q => [q.title, S.a[q.title]]).filter(([, v]) => v != null && v !== '' && !(Array.isArray(v) && !v.length));
+    .map(q => [q.title, S.a[q.title] ?? '']); // 沒填的也送，試算表的欄位才會照題目順序
   try {
     const r = await fetch(API, {
       method: 'POST',  // 不要加 Content-Type，不然瀏覽器會擋
@@ -272,17 +272,5 @@ function again() {
   box.parentNode.scrollIntoView({ block: 'start' });
 }
 
-// 網址後面加 ?check：和 Google 表單比對題目、選項，不會送出回覆
-async function check() {
-  const items = FORM.pages.flatMap(p => p.items || []).filter(q => q.type !== 'info')
-    .map(({ title, options, rows, required, other }) => ({ title, options, rows, required, other }));
-  let msg;
-  try {
-    const { diff } = await (await fetch(API, { method: 'POST', body: JSON.stringify({ form: FORM.id, check: items }) })).json();
-    msg = diff.length ? '和表單不一樣的地方：\n\n' + diff.join('\n\n') : '網頁和表單的 ' + items.length + ' 題完全一樣。';
-  } catch (e) { msg = '連不到 code.gs，請檢查 forms.js 最上面的網址和部署設定。'; }
-  main.replaceChildren($('div', { className: 'txt', textContent: msg }));
-}
-
-if (location.search === '?check') check();
-else { view = () => show(Math.min(S.page, FORM.pages.length - 1), false); setLang(lang); }
+view = () => show(Math.min(S.page, FORM.pages.length - 1), false);
+setLang(lang);
