@@ -19,6 +19,7 @@ const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } cat
 // ── 語言：一次只顯示一種；送出的答案還是表單原本的完整文字 ──
 let lang = /[?&]lang=en/.test(location.search) ? 'en' : 'zh', view;
 const cjk = /[\u3400-\u9fff]/;
+const en = s => cjk.test(s) ? '' : 'e'; // 整句英文：Caveat 字小，字級要大一點
 function pair(s) { // 一行文字 → [中文, 英文]
   if (FORM.both && FORM.both[s]) return FORM.both[s];
   if (s[0] === '=') return [s.slice(1), s.slice(1)]; // = 開頭：兩種語言都顯示
@@ -49,7 +50,7 @@ function text(str, cls = '') {
   L(str).split(/\n\s*\n/).forEach(par => {
     const p = $('p');
     par.split('\n').forEach((line, i) => {
-      const span = $('span', { className: cjk.test(line) ? '' : 'e' });
+      const span = $('span', { className: en(line) });
       line.split(/(\[[^\]]+\]\(https:[^)]+\))/).forEach(s => {
         const m = s.match(/^\[(.+)\]\((.+)\)$/);
         span.append(m ? $('a', { href: m[2], target: '_blank', rel: 'noopener', textContent: m[1] }) : s);
@@ -75,7 +76,7 @@ function options(q, name, get, set) {
   const box = q.options.map(o => {
     const input = $('input', { type, name, checked: cur().includes(o) });
     input.onchange = () => change(o, input.checked);
-    return $('label', { className: 'o' }, input, $('span', { textContent: L(o) }));
+    return $('label', { className: 'o' }, input, $('span', { className: en(L(o)), textContent: L(o) }));
   });
   if (q.other) {
     const had = cur().find(v => v.other != null);
@@ -93,7 +94,7 @@ function question(q, n) {
   if (q.type === 'info') return $('div', { className: 'info' }, $('h3', { textContent: L(q.title) }), q.help ? text(q.help) : null);
   const get = () => S.a[q.title], set = v => { S.a[q.title] = v; save(); el.classList.remove('bad'); };
   const single = q.type === 'text' || q.type === 'long' || q.type === 'date';
-  const title = $(single ? 'label' : 'legend', { className: 't' }, L(q.title), q.required ? $('span', { className: 'req', textContent: ' *' }) : null);
+  const title = $(single ? 'label' : 'legend', { className: 't ' + en(L(q.title)) }, L(q.title), q.required ? $('span', { className: 'req', textContent: ' *' }) : null);
   const el = $(single ? 'div' : 'fieldset', { className: 'q' }, title, q.help ? text(q.help) : null);
   const name = 'q' + n;
 
