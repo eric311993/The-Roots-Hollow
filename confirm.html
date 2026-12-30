@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#c9d6ba">
+<title>確認預約 · 樹根樹洞 The Roots Hollow</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="img/logo-192.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500&family=LXGW+WenKai+TC:wght@400&family=Caveat:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="forms.css">
+</head>
+<body>
+<nav class="nav"><a href="./">樹根樹洞 <img src="img/logo-192.webp" alt=""> <b>The Roots Hollow</b></a></nav>
+<main class="end" aria-live="polite"></main>
+<script>
+// 從通知信的「確認預約」連結打開。打開只是看，按了按鈕才寄信給客人
+const API = 'https://script.google.com/macros/s/AKfycby7YI5w8AtgKVItw2UH76130mOvkxk8X0c1YN-EtnwPrr9K6RkOKNbRrpQKaT0P8QQ-/exec'; // 同 forms.js
+const SAY = {
+  wait: ['確認這個預約？', '按下去，客人就會收到確認信。日曆上有「待確認」的話，也會一起拿掉。'],
+  sent: ['確認好了', '確認信寄給客人了。日曆上有「待確認」的話，也一起拿掉了。'],
+  title: ['確認信寄出去了', '日曆上的「待確認」拿不掉，請自己刪掉那三個字。'],
+  done: ['這個預約已經確認過了', '確認信之前就寄了，不會再寄一次。'],
+  gone: ['日曆上找不到這個預約', '行程已經刪掉了，所以沒有寄信給客人。'],
+  none: ['找不到這個預約', '連結可能不完整，請從通知信再點一次。']
+};
+const main = document.querySelector('main'), id = location.hash.slice(1);
+const add = (tag, text, cls = '') => main.appendChild(Object.assign(document.createElement(tag), { textContent: text, className: cls }));
+async function go(send) {
+  main.replaceChildren();
+  add('p', send ? '寄出中…' : '讀取中…');
+  let r = {};
+  try { r = await (await fetch(send ? API : API + '?booking=' + encodeURIComponent(id), send ? { method: 'POST', body: JSON.stringify({ confirm: id }) } : {})).json(); } catch (e) {}
+  main.replaceChildren();
+  const [title, text] = SAY[r.state] || (send ? ['沒有確認成功', '請重新打開這個連結，看看有沒有寄出去。' + (r.why ? '原因：' + r.why : '')] : ['現在讀不到', '請等一下再打開一次。']);
+  add('h2', title);
+  add('p', text, 'lead');
+  if (r.service) [r.service, ...r.time.split('／')].forEach(t => add('p', t));
+  if (r.state === 'wait') { const box = add('div', '', 'btns'), b = document.createElement('button'); b.className = 'go'; b.textContent = '確認預約'; b.onclick = () => go(true); box.append(b); }
+}
+go(false);
+</script>
+</body>
+</html>
