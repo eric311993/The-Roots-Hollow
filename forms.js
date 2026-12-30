@@ -1,6 +1,6 @@
 // 樹根樹洞｜問卷共用程式（booking.html、feedback.html）
 // 題目寫在各自的網頁裡，文字要和 Google 表單一樣，答案才交得回去。
-const API = '';  // ← 貼上 Apps Script 的網址（https://script.google.com/macros/s/…/exec）
+const API = 'https://script.google.com/macros/s/AKfycby7YI5w8AtgKVItw2UH76130mOvkxk8X0c1YN-EtnwPrr9K6RkOKNbRrpQKaT0P8QQ-/exec';  // Apps Script 的網址
 
 const $ = (tag, props = {}, ...kids) => {
   const el = Object.assign(document.createElement(tag), props);
