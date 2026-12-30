@@ -183,12 +183,8 @@ function slots(q, get, set, el) {
     else box.append(
       say('點一個你方便的時間，送出後我們會先替你留著，再跟你確認。｜Choose a time that works for you. We will hold it once you submit, then confirm with you.'),
       $('div', { className: 'pick' }, ...days.map(d => b(dayOf(starts.find(x => date(x) === d), HERE), d === day, () => { day = d; draw(); }))),
-      $('div', { className: 'pick times' }, ...starts.filter(x => date(x) === day).map(x => {
-        const one = b(timeOf(x, HERE), x === picked, () => { S.slot = true; set(stamp(x)); draw(); });
-        if (abroad) one.append($('small', { textContent: (lang === 'en' ? 'NY ' : '紐約 ') + timeOf(x) }));
-        return one;
-      })),
-      say(abroad ? '大字是你所在地的時間，小字是紐約時間。｜Large: your local time. Small: New York time.' : '以上都是紐約時間。｜All times are New York time.'));
+      $('div', { className: 'pick times' }, ...starts.filter(x => date(x) === day).map(x => b(timeOf(x, HERE), x === picked, () => { S.slot = true; set(stamp(x)); draw(); }))),
+      say(abroad ? '以上是你所在地的時間。｜Times are shown in your local time.' : '以上都是紐約時間。｜All times are New York time.'));
     if (picked != null) box.append(chosen(picked));
     box.append(link('都不方便？自己填時間｜None of these work? Enter a time', true));
   };
