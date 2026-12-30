@@ -1,0 +1,64 @@
+/* 樹根樹洞｜問卷共用樣式（booking.html、feedback.html）。顏色和字型同 index.html */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --paper:#fdfbf7; --paper-2:#f7f2e8; --ink:#2c251a; --ink-mid:#6b5c48; --rule:#cfc0a8; --moss:#5f7049; --warn:#a33f2b;
+  --title-zh:'Zen Maru Gothic', sans-serif;
+  color-scheme: light;
+}
+body { background:var(--paper); color:var(--ink); font:400 17px/1.8 'Caveat','LXGW WenKai TC',serif; -webkit-font-smoothing:antialiased; }
+a { color:var(--moss); }
+.nav { display:flex; justify-content:center; padding:calc(.9rem + env(safe-area-inset-top)) 1.5rem .9rem; background:#c9d6ba; box-shadow:0 2px 12px rgba(44,37,26,.12); }
+.nav a { display:flex; align-items:center; gap:.5rem; color:var(--ink); text-decoration:none; font-size:1.1rem; }
+.nav img { width:36px; height:36px; padding:2px; background:#f5f0e8; border-radius:50%; object-fit:contain; }
+main { max-width:520px; margin:0 auto; padding:2rem 1.5rem calc(4rem + env(safe-area-inset-bottom)); }
+
+h1, h2 { font-family:'Caveat','Zen Maru Gothic',sans-serif; font-weight:500; text-align:center; line-height:1.5; outline:none; }
+h1 { font-size:1.7rem; margin-bottom:1.2rem; }
+h2 { font-size:1.45rem; margin-bottom:1rem; }
+h1 span, h2 span { display:block; }
+.txt { white-space:pre-line; color:var(--ink-mid); }
+.txt .e { display:block; font-size:1.22rem; line-height:1.45; }
+.txt p + p { margin-top:.7rem; }
+.lead { margin-bottom:1.8rem; }
+.step { text-align:center; color:var(--ink-mid); font-size:1rem; margin-bottom:.4rem; }
+.bar { height:3px; background:#ede5d5; margin-bottom:1.6rem; }
+.bar i { display:block; height:100%; background:#7a8c65; transition:width .3s; }
+
+.q, .info { border:0; border-top:1px solid var(--rule); padding:1.4rem 0; min-width:0; }
+.info { background:var(--paper-2); border:1px solid #ede5d5; padding:1.1rem 1.2rem; margin-bottom:1rem; }
+.info h3, .q .t { display:block; font-family:'Caveat','Zen Maru Gothic',sans-serif; font-weight:500; font-size:1.12rem; line-height:1.6; margin-bottom:.5rem; white-space:pre-line; }
+.q legend { float:left; width:100%; }
+.q legend + * { clear:both; }
+.req { color:var(--warn); }
+.q .txt { font-size:.95rem; margin-bottom:.8rem; }
+.q input:not([type=radio]):not([type=checkbox]), .q textarea {
+  width:100%; min-height:48px; padding:.6rem .8rem; font:17px/1.6 'LXGW WenKai TC',serif; color:var(--ink);
+  background:#fff; border:1px solid #a0917e; border-radius:4px; -webkit-appearance:none; appearance:none;
+}
+.q textarea { min-height:7.5rem; resize:vertical; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; }
+.two label { font-size:.95rem; color:var(--ink-mid); min-width:0; }
+.o { display:flex; align-items:flex-start; gap:.7rem; min-height:44px; padding:.5rem .2rem; cursor:pointer; font-size:1.06rem; line-height:1.55; }
+.o input { flex:none; width:20px; height:20px; margin-top:.25rem; accent-color:var(--moss); }
+.o.other { display:block; }
+.o.other .o { min-height:36px; }
+.scale { display:grid; grid-template-columns:repeat(7,1fr); gap:.3rem; }
+.scale label { display:flex; flex-direction:column; align-items:center; padding:.5rem 0; cursor:pointer; }
+.scale input { width:22px; height:22px; accent-color:var(--moss); }
+.ends { display:flex; justify-content:space-between; color:var(--ink-mid); font-size:.95rem; }
+.row { border:0; padding:.8rem 0; }
+.row + .row { border-top:1px dashed var(--rule); }
+.row .t { font-family:inherit; font-size:1.02rem; font-weight:400; }
+.err { display:none; color:var(--warn); margin-top:.4rem; }
+.bad > .err { display:block; }
+.bad input:not([type=radio]):not([type=checkbox]), .bad textarea { border-color:var(--warn); }
+:focus-visible { outline:2px solid var(--moss); outline-offset:2px; }
+h1:focus-visible, h2:focus-visible { outline:none; }
+
+.btns { display:flex; gap:.8rem; margin-top:1.6rem; }
+button { flex:1; min-height:50px; font:inherit; font-size:1.1rem; border-radius:0; cursor:pointer; border:1px solid var(--rule); background:none; color:var(--ink-mid); }
+button.go { flex:2; background:var(--ink); border-color:var(--ink); color:var(--paper); }
+button:disabled { opacity:.55; cursor:default; }
+.fail { margin-top:1.2rem; padding:1rem 1.2rem; border:1px solid var(--warn); background:#fff; }
+.end { text-align:center; }
+.trap { position:absolute; left:-9999px; }

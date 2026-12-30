@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#c9d6ba">
+<title>服務預約 Service Booking · 樹根樹洞 The Roots Hollow</title>
+<meta name="description" content="樹根樹洞的服務預約表單。Book a session at The Roots Hollow.">
+<link rel="icon" href="img/logo-192.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500&family=LXGW+WenKai+TC:wght@400&family=Caveat:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="forms.css">
+</head>
+<body>
+<nav class="nav"><a href="./">樹根樹洞 <img src="img/logo-192.webp" alt=""> The Roots Hollow</a></nav>
+<main><noscript>請開啟 JavaScript 才能填寫。Please enable JavaScript.</noscript></main>
+<label class="trap" aria-hidden="true">Website<input id="site" tabindex="-1" autocomplete="off"></label>
+<script>
+// 題目、選項的文字要和 Google 表單一樣；改了表單，這裡也要改
+const FORM = {
+  id: 'booking',
+  end: { title: '收到了，謝謝你｜Thank You', text: `我們將於後續聯繫確認預約狀態。
+
+We will follow up to confirm the appointment.` },
+  pages: [
+    { title: '樹根樹洞｜The Roots Hollow', text: `這裡是一個由樹根交織而成的樹洞。
+一個安全、安靜，讓你安放思緒的空間。在這裡，邀請你分享內在的風景，探索自我的根源—沒有批判，只有絕對的陪伴。
+當你準備好，跟樹洞說說跟你有關的事吧！
+
+This is a hollow formed by roots.
+A safe, quiet space to place the thoughts you cannot carry elsewhere. Here, you are invited to share your inner landscape and explore the roots of who you are—without judgment, in absolute confidence.
+When you are ready, tell the hollow what is on your mind.
+
+Eric Cheng, the Hypnotist @ The Roots Hollow
+Certified NGH Hypnotist (NGH ID#95080)` },
+
+    { title: '進入樹根樹洞｜Entering the Roots Hollow', text: `請提供基本資料，讓我們能更準確地稱呼與聯繫你。
+Let’s start with some basic information so we can connect with you properly.
+
+(在此填寫的所有資料與未來談話內容，均受到嚴格的職業道德保密。)
+(All information provided here and in our future sessions is strictly confidential.)`, items: [
+      { type: 'text', title: 'Email', required: true, input: 'email', auto: 'email' },
+      { type: 'text', title: '姓名或稱呼｜Name', required: true, auto: 'name' },
+      { type: 'check', title: '性別代詞｜Preferred Pronouns', required: true, options: ['She / Her', 'He / Him', 'They / Them', 'Prefer not to say'] },
+      { type: 'date', title: '生日｜Date of Birth', required: true, auto: 'bday' },
+      { type: 'text', title: '聯絡電話｜Phone number', required: true, input: 'tel', auto: 'tel' },
+      { type: 'text', title: '職業或目前生活重心｜Occupation or Current Life Focus' },
+      { type: 'radio', title: '偏好語言｜Preferred Language', required: true, options: ['中文（Mandarin Chinese）', '英文（English）'] },
+      { type: 'check', title: '信仰與宇宙觀｜Belief System & Worldview', other: true, help: `每個人理解世界與內在經驗的方式，可能同時來自理性、靈性、或特定信仰傳統。
+以下選項並非彼此排斥，請勾選所有你覺得貼近自己的項目。
+
+The way we understand the world and inner experience can come from rational thinking, spiritual perspectives, and/or specific religious traditions.
+The options below are not mutually exclusive—please select all that feel relevant to you.`, options: [
+        '理性／科學取向｜Rational / Science-oriented',
+        '靈性／內在取向｜Spiritual / inner-experience-oriented',
+        '佛教、道教｜Buddhism, Taoism',
+        '基督教、天主教｜Christianity, Catholicism',
+        '其他宗教或信仰傳統｜Other religious tradition'] }
+    ] },
+
+    { title: '內在探索｜Inner Roots', text: `請花一點時間聆聽內在的聲音。這裡沒有標準答案。
+Take a moment to listen to your inner voice. There is no right or wrong answer here.`, items: [
+      { type: 'long', required: true, title: `是什麼讓你決定在此時來到樹洞？請分享你想諮詢的主要原因。
+
+What brings you to the hollow? Please share your main reason for seeking a session at this time.` },
+      { type: 'text', title: `是否有過催眠、心理諮商或靈性療癒(如冥想、能量工作)的經驗？若有，請簡述項目。
+
+Have you had any experience with hypnosis, psychological counseling, or spiritual practices (e.g., meditation, energy work)? If yes, kindly specify.` },
+      { type: 'long', title: `你希望帶走什麼樣的轉變或感受？
+
+What shift or feeling do you hope to carry away?` },
+      { type: 'long', title: `你目前對催眠的認識是？有沒有任何好奇或疑問？
+
+What is your understanding of hypnosis, or are there any specific questions or concerns you would like to know??` },
+      { type: 'long', title: '補充分享｜Anything You’d Like to Share', help: `如果有任何你想補充、說明或提前分享的內容，歡迎寫在這裡。
+沒有特定格式或要求，只要是你覺得重要的都可以。
+
+If there is anything else you would like to share or add, feel free to write it here.
+There is no specific format or expectation—anything you feel is important is welcome.` }
+    ] },
+
+    { title: '身心與安全考量｜Well-being & Safety', text: `此區塊的問題用於協助了解你目前的身心狀態， 以判斷此刻是否適合進行催眠與內在探索， 或是否需要調整方式、暫緩進行、或討論其他更合適的支持選項。
+The following questions help us understand your current well-being, so we can determine whether hypnosis and inner exploration are appropriate at this time, or whether adjustments, postponement, or other supportive options should be considered.
+
+在某些情況下，我們可能會建議暫不進行催眠， 或邀請你與既有的專業支持（如心理師、精神科醫師）先行討論， 以確保整體過程的安全與支持性。
+In some situations, hypnosis may not be recommended immediately. We may suggest pausing, making adjustments, or discussing suitability with your existing professional support (such as a therapist or psychiatrist), to ensure a safe and supportive process.`, items: [
+      { type: 'grid', title: '請回答下列問題｜Please answer below questions', required: true, options: ['是 / Yes', '否 / No', '不確定 / Not Sure'], rows: [
+        '是否曾經或正在服用鎮定劑、安眠藥、抗憂鬱等藥物。Are you currently taking any medications that may affect mood, sleep, or states of awareness?',
+        '是否曾經或正在看精神科、心理醫生或服用任何精神科藥物？ Have you ever received or are you currently receiving psychological or psychiatric support?',
+        '過去是否有自殺或自殘之行為？Have you ever experienced thoughts of self-harm or suicide?'] },
+      { type: 'info', title: `感謝你誠實地填寫這些問題。所有回應都會被審慎對待，並僅用於確保過程的安全與合適性。
+Thank you for sharing these responses. All information is treated with care and used solely to support safety and appropriateness.` }
+    ] },
+
+    { title: '服務項目｜Available Services', text: `以下為目前開放預約的服務項目。
+各項服務在形式與深度上有所不同，對應不同的需求與狀態。
+請依當下的感受，選擇目前最接近的一項即可，
+我們會在正式晤談前再一起確認與調整。
+
+Below are the services currently open for booking.
+Each option differs in format and depth, reflecting different needs or states.
+Please choose the option that feels closest to where you are right now.
+We can always confirm and adjust together before the session.`, items: [
+      { type: 'info', title: '1️⃣ 整合式催眠深層探索｜Integrated Inner Work（180 mins｜320 USD）', help: `這是一場整合「時間」與「空間」兩個維度的完整內在探索。
+在催眠引導下，先探索你的內在小屋，觀察其象徵結構與內在布局；
+在適當時刻可能進入時間回溯，觸及某段重要生命經驗。
+最後將理解帶回當下整合，重新調整內在狀態。
+
+如果你希望從多個面向理解一個生命議題，或不確定該從哪個入口開始，這通常是最完整的選擇。
+
+A comprehensive inner journey integrating time and space.
+
+Under guided hypnosis, you first explore your Inner House and its symbolic structure. At times, the process may move into timeline regression, touching a significant experience.
+The insights are then brought back to the present for integration and realignment.
+
+Often recommended if you wish to approach a life theme from multiple dimensions.` },
+      { type: 'info', title: '2️⃣ 內在小屋探索｜Inner House Exploration (120 mins｜220 USD)', help: `以「空間維度」為核心的內在探索。
+在催眠引導下，你會觀察內在結構、象徵與信念系統， 並對當下浮現的狀態進行溫和的理解與整理。
+本服務主要聚焦於內在空間的覺察與調整， 通常不主動展開時間回溯。
+
+An exploration centered on the spatial dimension of your inner world.
+Under guided hypnosis, you observe the symbolic structure and belief systems within your inner landscape.
+The focus is on present awareness and gentle reorganization, rather than timeline regression.` },
+      { type: 'info', title: '3️⃣ 時間回溯探索｜Timeline Regression (120 mins｜220 USD)', help: `以「時間維度」為主軸的回溯探索。
+在催眠引導下，可能觸及今生的重要經驗、前世片段， 或由現有信念所延伸的未來意象。
+透過時間的回望，理解某些生命議題的形成脈絡， 為內在帶來鬆動與整合。
+
+本服務著重於理解，並非命定式預測。
+
+A regression process entering through the dimension of time. Under hypnosis, the session may touch significant experiences from this life, past-life imagery, or symbolic future scenes.
+By tracing themes across time, insight may emerge into how certain life patterns formed and evolved.
+The focus is on understanding and integration, not prediction.` },
+      { type: 'info', title: '4️⃣ 正念式催眠放鬆｜Hypnotic Mindful Relaxation（90 mins｜159 USD）', help: `結合正念、呼吸與身體覺察，透過催眠式放鬆引導與身體的內在對話。
+在深度放鬆中，練習以呼吸與覺察滋養身體，並連結內在的光與支持源，
+作為可帶回日常的自我調節與內在賦能方式。
+
+A guided session combining mindfulness, breath, body awareness, and hypnotic relaxation.
+Through deep relaxation, we use breath and awareness to nourish the body,
+while reconnecting with inner light as a grounded form of self-regulation and empowerment.` },
+      { type: 'info', title: '5️⃣ 生命藍圖解讀｜Life Chart Reading（60 mins｜99 USD）', help: `透過命盤（生命藍圖）的解讀，協助理解此刻正在展開的人生主題與內在課題。
+依個案狀態，可能使用人類圖、Gene Keys 或數字系統作為理解工具。
+此會談著重於看見與理解，不提供命定式預測，也不替你做人生決定。
+
+A reflective chart reading session to explore your current life themes and inner patterns.
+Human Design, Gene Keys, or numerology may be used as tools for insight.
+This session focuses on clarity and understanding, rather than prediction or decision-making.` }
+    ] },
+
+    { title: '時間空間與費用｜Time, Space and Fee', text: `請選擇欲預約的服務、地點與時間。
+請注意，最終費用將依所選服務項目與實體地點（如曼哈頓諮商室租金或到府交通費）進行確認。
+
+Please select your preferred service, location, and time.
+Please note that the final fee will be confirmed based on the selected service and physical location (e.g., Manhattan studio rental or travel fees for house calls).`, items: [
+      { type: 'radio', title: '服務方案｜Service Rate (2026)', required: true, other: true, options: [
+        '整合式催眠深層探索｜Integrated Inner Work（180 mins｜$320）',
+        '內在小屋探索｜Inner House Exploration (120 mins｜$220)',
+        '時間回溯探索｜Timeline Regression (120 mins｜$220)',
+        '身心放鬆與賦能引導｜Hypnotic Mindful Relaxation（90 mins｜$159）',
+        '生命藍圖解讀｜Life Chart Reading (60 mins｜$99)'] },
+      { type: 'radio', title: '偏好的地點｜Preferred Location', required: true, other: true, options: [
+        '居家工作室 / Home Studio (Brooklyn, NY 11221)',
+        '線上視訊 / Online Session (via Google Meet)',
+        '金融區晤談室 / Fidi Creatives (Manhattan Fidi, NY 10038)',
+        '到府服務 / House Call (請在下方提供地址 / Enter Address below, travel fees may apply.)'] },
+      { type: 'datetime', title: '希望的時間｜Preferred Time', required: true, help: `請參考[「可預約時段」](https://calendar.app.google/expn2ZZQk2UAEZcV7)並完成晤談預約，
+預約完成後，請在此填寫您已預約的日期與時間。
+我們將於後續聯繫確認預約狀態。
+
+Please refer to [the available time slots](https://calendar.app.google/expn2ZZQk2UAEZcV7) and complete your booking.
+Once booked, please enter the date and time you have scheduled below.
+We will follow up to confirm the appointment.
+
+若尚未完成預約，亦可先留下您欲預約的日期與時間，將另行協助確認。
+
+If you have not completed the booking yet, you may also indicate your preferred date and time, and we will assist with confirmation.` },
+      { type: 'info', title: '付款說明｜Payment Instructions', help: `• 全額預付制：為保留您的預約時段，請於預約後 72 小時內透過 Venmo 或 Zelle 完成全額付款，並來訊通知您的付款資訊。
+
+• Full Upfront Payment: To secure your appointment, please complete the full payment via Venmo or Zelle within 72 hours of booking. Once completed, please notify us of your payment details.
+
+USA:
+Venmo: @eric12356
+Zelle: 929-350-2021
+
+註：以上為專業服務固定費用，無需支付小費。
+Note: These are professional flat fees; no gratuity (tips) is required.
+
+台灣或其他海外地區：
+以上費用適用於美國地區會談。
+若為台灣或其他海外線上會談，費用將依當地情況調整，並以銀行轉帳方式付款；相關匯款資訊與最終金額將於預約確認後提供。` },
+      { type: 'info', title: '地點加價提醒｜Location Surcharge', help: `• 最終費用將視地點選擇調整（如曼哈頓晤談室租金 $25/hr 或到府車馬費），確認後另行結算。
+
+• Final fees may be adjusted based on location (e.g., Manhattan studio rental at $25/hr or travel fees for house calls). These will be invoiced separately.` }
+    ] },
+
+    { title: '與樹根的約定 (服務協議)｜The Promise of the Roots (Agreement)', text: `為了確保探索過程安全且專業，請確認以下條款。
+To ensure a safe and professional space, please acknowledge the following terms.`, items: [
+      { type: 'info', title: '1. 身心狀態準備｜Mental State & Clarity', help: `• 我同意在諮詢當天保持清醒，不飲用酒精、使用大麻或任何會改變心智狀態的物質。我理解在引導過程中我會保持完全清醒，且有權隨時終止服務。
+
+• I agree to arrive in a clear-headed state and will refrain from alcohol, cannabis or any mind-altering substances on the day of the session. I understand I will remain fully conscious and have the right to pause or terminate the session at any time.` },
+      { type: 'info', title: '2. 非醫療責任知情｜Non-Medical Disclaimer', help: `• 我理解本服務屬於非醫療性質，旨在進行個人探索與潛意識工作。這項服務不提供任何醫療或心理諮商診斷，亦無法取代專業的醫療治療。
+
+• I understand that this session is a non-medical service for personal exploration and subconscious work. It does not provide medical or psychiatric diagnosis, nor does it replace professional treatment.` },
+      { type: 'info', title: '3. 隱私與信任｜Privacy & Trust', help: `• 我理解分享的內容將受嚴格保密。我也明白個人的放鬆程度可能會影響當次探索的體驗。
+
+• I understand that all shared content is strictly confidential. I also acknowledge that my level of relaxation may influence the experience of the session.` },
+      { type: 'info', title: '4. 更改與取消規定｜Rescheduling & Cancellation', help: `• 更改預約 / Rescheduling
+　◦ 於預約時間 24 小時前通知，可享「一次」免費更改時間之權利。
+◦ One-time free rescheduling is available with at least 24 hours' notice.
+
+• 取消與退費 / Cancellations & Refunds
+　◦ 晤談前通知取消： 最高退還 50% 費用，或可選擇免費更改時間一次。
+　◦ 晤談開始後才告知或無故缺席： 恕不退款，亦無法更改預約時間。
+◦ Before the Session: 50% refund or free rescheduling.
+◦ After the session starts or No-show: Non-refundable and not eligible for rescheduling.
+
+• 不可抗力因素 / Force Majeure
+　◦ 若遇緊急醫療狀況或其他不可抗力之特殊因素，請直接聯繫 Eric 協商處理，將視情況保留彈性。
+◦ Exceptions may be made for emergency medical issues or unavoidable circumstances. Please contact Eric directly to discuss.` },
+      { type: 'text', required: true, title: `5. 最後確認 / Final Confirmation
+
+• 以上所有內容我均已明確瞭解且知悉，並且據實填寫。
+• I hereby confirm that I have understood all the information above and provided truthful answers.
+
+• 請在底下輸入您的全名以作為數位簽署確認。
+• Please enter your full name below as a digital signature.` }
+    ] }
+  ]
+};
+</script>
+<script src="forms.js"></script>
+</body>
+</html>

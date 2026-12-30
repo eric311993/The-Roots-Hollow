@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#c9d6ba">
+<title>服務後意見回饋 Post-Session Feedback · 樹根樹洞 The Roots Hollow</title>
+<meta name="description" content="樹根樹洞的服務後意見回饋。Post-session feedback for The Roots Hollow.">
+<link rel="icon" href="img/logo-192.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500&family=LXGW+WenKai+TC:wght@400&family=Caveat:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="forms.css">
+</head>
+<body>
+<nav class="nav"><a href="./">樹根樹洞 <img src="img/logo-192.webp" alt=""> The Roots Hollow</a></nav>
+<main><noscript>請開啟 JavaScript 才能填寫。Please enable JavaScript.</noscript></main>
+<label class="trap" aria-hidden="true">Website<input id="site" tabindex="-1" autocomplete="off"></label>
+<script>
+// 題目、選項的文字要和 Google 表單一樣；改了表單，這裡也要改
+const FORM = {
+  id: 'feedback',
+  end: { title: '感謝回饋｜Thank You for Your Feedback', text: `謝謝你願意撥冗回顧並分享這段經驗。
+你的分享有助於我持續調整與完善這樣的會談方式。
+
+催眠後的幾天，往往也是內在整合的過程。
+請溫柔地對待自己，並留意身心的訊號。
+
+有些理解可能會慢慢浮現，也有些感受會在時間中自然沉澱或發酵。
+願你在自己的節奏中，繼續與內在同行。
+
+— 樹根樹洞 —
+
+Thank you for taking the time to reflect on and share your experience.
+Your reflections help me continue refining this work and these sessions.
+
+The days following a session can be a time of inner integration.
+Please be gentle with yourself and simply notice the signals from your body and mind.
+
+Some insights may unfold gradually as the experience settles.
+May you continue walking with your inner process at your own pace.
+
+— The Roots Hollow —` },
+  pages: [
+    { title: '服務後意見回饋｜Post-Session Feedback', text: `感謝你完成這次催眠／內在探索的過程。
+以下回饋僅作為服務品質優化與專業反思之用，所有回覆皆可不具名（除非你選擇留下聯絡方式）。
+
+Thank you for completing this hypnosis / inner exploration session.
+Your feedback will be used solely for service improvement and professional reflection. All responses are anonymous unless you choose to leave your contact information.` },
+
+    { title: '整體體驗｜Overall Experience', items: [
+      { type: 'scale', required: true, ends: ['最低｜Lowest', '最高｜Highest'], title: `整體而言，你給這次來訪體驗的評分是？
+Overall, how would you rate your experience of this session?` },
+      { type: 'check', required: true, other: true, title: `在來訪的過程中，你當時的感受比較接近以下哪些？
+During the session, which of the following best describe your experience?`, options: [
+        '身心放鬆、容易進入狀態｜Relaxed and able to settle into the experience',
+        '注意力專注、能跟著引導前進｜Focused and able to follow the guidance',
+        '有畫面、感受或意象出現｜Images, sensations, or inner impressions emerged',
+        '情緒或身體感受有所流動｜Emotional or bodily responses arose',
+        '偶爾分心或理智介入｜Occasionally distracted or analyzing'] },
+      { type: 'check', required: true, other: true, title: `事後回看，此次來訪的意義對你而言比較接近以下哪些？
+Looking back, how would you describe the overall nature of this experience?`, options: [
+        '探索・貼近自己｜Exploration · Reconnecting with myself',
+        '鬆動・發現可能｜Opening · New possibilities',
+        '釋放・情緒流動｜Release · Emotional flow',
+        '釐清・理解確認｜Clarity · Clearer understanding',
+        '安住・穩定踏實｜Grounding · Feeling steady',
+        '療癒・整合醞釀｜Healing · Integration unfolding'] }
+    ] },
+
+    { title: '安全感與主體性｜Safety & Sense of Agency', items: [
+      { type: 'radio', required: true, title: `在整個過程中，你是否感受到自己處於一個安心、被尊重的場域？
+Did you feel that the session provided a safe and respectful space for you?`, options: ['是｜Yes', '大致是｜Mostly yes', '不太確定｜Not Sure', '否｜No'] },
+      { type: 'radio', required: true, title: `你是否感覺自己在過程中保有主導權與選擇權？
+Did you feel that you maintained autonomy and choice throughout the session?`, options: ['是，非常清楚｜Yes, very clearly', '大致上是｜Mostly yes', '不太確定｜Not sure', '否｜No'] },
+      { type: 'long', title: `若你願意，可以簡單說明任何讓你感到不確定或不舒服的時刻。（非必填）
+If you wish, you may briefly describe any moments of uncertainty or discomfort. (Optional)` }
+    ] },
+
+    { title: '引導方式與節奏｜Guidance & Pacing', items: [
+      { type: 'radio', required: true, other: true, title: `在整個會談過程中，你覺得引導與節奏的整體感受如何？
+How did the overall guidance and pacing of the session feel for you?`, options: [
+        '合適，讓人感到安心｜Appropriate and reassuring',
+        '大致合適，但仍有可調整之處｜Mostly appropriate, with some room for adjustment',
+        '不太合適｜Not quite appropriate',
+        '不確定｜Not sure'] },
+      { type: 'check', required: true, other: true, title: `來訪中的哪個或哪些環節對你來說特別有幫助？
+Which parts of the session felt helpful or meaningful to you?`, options: [
+        '放鬆引導｜Relaxation / settling phase',
+        '內在小屋探索｜Inner house / inner landscape exploration',
+        '時間回溯｜Timeline or regression exploration',
+        '與內在智慧的對話｜Inner wisdom dialogue',
+        '會談結束前的整理與整合｜Closing reflection / integration',
+        '整體過程（很難只選某一部分）｜The overall process rather than a specific part'] },
+      { type: 'long', title: `如果願意，也歡迎簡單分享原因。
+If you wish, feel free to briefly share what stood out.` }
+    ] },
+
+    { title: '覺察與內在影響｜Awareness & Inner Impact', items: [
+      { type: 'radio', required: true, other: true, title: `這次會談是否帶來新的覺察或理解？
+Did this session bring any new awareness or insights?`, options: [
+        '是，有清楚的覺察或理解出現｜Yes, clear awareness or insights emerged',
+        '有一些，仍在整合中｜Some, still integrating',
+        '目前沒有特別感覺｜Not really',
+        '不太確定｜Not sure'] },
+      { type: 'long', title: `若願意，請簡單描述你的覺察或感受。
+If you wish, please briefly describe your insights or experiences.` }
+    ] },
+
+    { title: '結束與整合感受｜Closing & Integration', items: [
+      { type: 'radio', required: true, other: true, title: `結束後，你回到清醒狀態的感覺是？
+How did you feel transitioning back after the session?`, options: [
+        '平穩、被好好帶回來｜Grounded and well guided back',
+        '尚可，但需要一點時間｜Okay, but needed some time',
+        '有點慌神或疲累｜Somewhat spaced-out or tired',
+        '有些混亂或不安｜Confused or uneasy'] },
+      { type: 'radio', required: true, title: `你是否清楚接下來可以如何照顧自己、整合這次經驗？
+Do you feel clear about how to take care of yourself and integrate this experience afterward?`, options: [
+        '是，很清楚｜Yes, very clear', '大致知道｜Somewhat clear', '不太清楚｜Not very clear', '沒有被說明｜Not explained'] }
+    ] },
+
+    { title: '整體回饋與建議｜Overall Feedback', items: [
+      { type: 'radio', required: true, title: `你是否願意將此服務推薦給適合的朋友？
+Would you recommend this service to someone you feel it may be suitable for?`, options: ['會｜Yes', '可能會｜Maybe', '不會｜No'] },
+      { type: 'long', title: `是否有任何你認為未來能調整或改進的地方？
+Is there anything you would like me to improve or adjust in the future?` },
+      { type: 'radio', required: true, other: true, title: `你是否同意將你對本次體驗的部分回饋或感受描述，在完全匿名的情況下，作為服務分享或說明參考？
+
+Would you allow anonymized excerpts from your feedback or reflections on the session to be shared for service introduction or experience-sharing purposes?`, help: `若同意，僅會摘錄部分內容，並以完全匿名方式呈現，可能用於官方網站或社群平台之服務介紹或使用者回饋分享，不會包含任何可識別個人身分的資訊。
+If you agree, selected excerpts may be shared anonymously (with no identifying information) for service introduction or experience sharing on platforms such as the official website or social media.`, options: ['願意｜Yes', '不願意｜No'] }
+    ] },
+
+    { title: '補充與後續｜Additional & Follow-Up', text: `以下內容皆為選填。你可以在任何時候直接送出問卷。
+The following questions are optional. You may submit the form at any time`, items: [
+      { type: 'long', title: `歡迎分享任何在這次過程中讓你有感覺的片段、畫面或想法。（不限篇幅，幾個字也可以。）
+
+If you feel willing, you’re welcome to share any moments, impressions, or thoughts that stayed with you. (A few words are perfectly fine.)` },
+      { type: 'info', title: `聯絡資訊與聯絡意願
+Contact Information & Contact Indication`, help: `若您希望保持匿名，以下欄位可留白，這不影響您的回饋價值。
+若你願意留下姓名或聯絡方式，僅用於後續整合關懷或必要聯繫，不會與本問卷回覆內容進行公開連結。
+
+If you wish to remain anonymous, feel free to skip the fields below. Your feedback is highly valued either way. If you choose to leave your name or contact details, they will only be used for integration follow-up or necessary communication and will not be publicly linked to your responses.` },
+      { type: 'text', title: '姓名｜Name', auto: 'name' },
+      { type: 'text', title: '電子郵件｜Email', input: 'email', auto: 'email' },
+      { type: 'radio', title: `是否希望我們就你回饋的內容與您聯繫？
+Would you like me to reach out to you regarding your feedback?`, help: `(即使你有留下聯絡方式，仍可選擇「否」。)
+(Even if you provide contact details, you may choose “No.”)`, options: ['是 / Yes', '否 / No'] }
+    ] }
+  ]
+};
+</script>
+<script src="forms.js"></script>
+</body>
+</html>
