@@ -13,13 +13,18 @@
 <link rel="stylesheet" href="forms.css">
 </head>
 <body>
-<nav class="nav"><a href="./">樹根樹洞 <img src="img/logo-192.webp" alt=""> The Roots Hollow</a></nav>
+<nav class="nav"><a href="./">樹根樹洞 <img src="img/logo-192.webp" alt=""> <b>The Roots Hollow</b></a>
+  <div class="lang"><button type="button" id="btnZh">中</button><span>·</span><button type="button" id="btnEn">EN</button></div></nav>
 <main><noscript>請開啟 JavaScript 才能填寫。Please enable JavaScript.</noscript></main>
 <label class="trap" aria-hidden="true">Website<input id="site" tabindex="-1" autocomplete="off"></label>
 <script>
 // 題目、選項的文字要和 Google 表單一樣；改了表單，這裡也要改
 const FORM = {
   id: 'booking',
+  both: { // 自動拆不好的選項，中英各寫一次（只影響顯示）
+    '線上視訊 / Online Session (via Google Meet)': ['線上視訊 (Google Meet)', 'Online Session (via Google Meet)'],
+    '到府服務 / House Call (請在下方提供地址 / Enter Address below, travel fees may apply.)': ['到府服務 (請在下方提供地址)', 'House Call (Enter Address below, travel fees may apply.)']
+  },
   end: { title: '收到了，謝謝你｜Thank You', text: `我們將於後續聯繫確認預約狀態。
 
 We will follow up to confirm the appointment.` },
@@ -32,8 +37,8 @@ This is a hollow formed by roots.
 A safe, quiet space to place the thoughts you cannot carry elsewhere. Here, you are invited to share your inner landscape and explore the roots of who you are—without judgment, in absolute confidence.
 When you are ready, tell the hollow what is on your mind.
 
-Eric Cheng, the Hypnotist @ The Roots Hollow
-Certified NGH Hypnotist (NGH ID#95080)` },
+=Eric Cheng, the Hypnotist @ The Roots Hollow
+=Certified NGH Hypnotist (NGH ID#95080)` },
 
     { title: '進入樹根樹洞｜Entering the Roots Hollow', text: `請提供基本資料，讓我們能更準確地稱呼與聯繫你。
 Let’s start with some basic information so we can connect with you properly.
@@ -178,16 +183,16 @@ If you have not completed the booking yet, you may also indicate your preferred 
 
 • Full Upfront Payment: To secure your appointment, please complete the full payment via Venmo or Zelle within 72 hours of booking. Once completed, please notify us of your payment details.
 
-USA:
-Venmo: @eric12356
-Zelle: 929-350-2021
+=USA:
+=Venmo: @eric12356
+=Zelle: 929-350-2021
 
 註：以上為專業服務固定費用，無需支付小費。
 Note: These are professional flat fees; no gratuity (tips) is required.
 
-台灣或其他海外地區：
-以上費用適用於美國地區會談。
-若為台灣或其他海外線上會談，費用將依當地情況調整，並以銀行轉帳方式付款；相關匯款資訊與最終金額將於預約確認後提供。` },
+=台灣或其他海外地區：
+=以上費用適用於美國地區會談。
+=若為台灣或其他海外線上會談，費用將依當地情況調整，並以銀行轉帳方式付款；相關匯款資訊與最終金額將於預約確認後提供。` },
       { type: 'info', title: '地點加價提醒｜Location Surcharge', help: `• 最終費用將視地點選擇調整（如曼哈頓晤談室租金 $25/hr 或到府車馬費），確認後另行結算。
 
 • Final fees may be adjusted based on location (e.g., Manhattan studio rental at $25/hr or travel fees for house calls). These will be invoiced separately.` }

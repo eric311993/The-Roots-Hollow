@@ -7,17 +7,24 @@
 }
 body { background:var(--paper); color:var(--ink); font:400 17px/1.8 'Caveat','LXGW WenKai TC',serif; -webkit-font-smoothing:antialiased; }
 a { color:var(--moss); }
-.nav { display:flex; justify-content:center; padding:calc(.9rem + env(safe-area-inset-top)) 1.5rem .9rem; background:#c9d6ba; box-shadow:0 2px 12px rgba(44,37,26,.12); }
-.nav a { display:flex; align-items:center; gap:.5rem; color:var(--ink); text-decoration:none; font-size:1.1rem; }
+.nav { display:flex; justify-content:space-between; align-items:center; padding:calc(12px + env(safe-area-inset-top)) 24px 12px; background:#c9d6ba; box-shadow:0 2px 12px rgba(44,37,26,.12); }
+.nav a { display:flex; align-items:center; gap:8px; color:var(--ink); text-decoration:none; font-size:17.6px; white-space:nowrap; }
+.nav b { font-weight:400; }
+@media (max-width:380px) { .nav { padding-left:16px; padding-right:12px; } .nav a { font-size:15.5px; gap:6px; } }
+@media (max-width:350px) { .nav b { display:none; } }
 .nav img { width:36px; height:36px; padding:2px; background:#f5f0e8; border-radius:50%; object-fit:contain; }
+.lang { display:flex; align-items:center; color:var(--ink-mid); }
+.lang button { flex:none; min-width:40px; min-height:44px; border:0; font-size:17px; color:var(--ink-mid); }
+.lang .active { color:var(--ink); text-decoration:underline; text-underline-offset:.35em; }
+html.en-mode { font-size:115%; }
+html.en-mode body { font-size:20px; }
 main { max-width:520px; margin:0 auto; padding:2rem 1.5rem calc(4rem + env(safe-area-inset-bottom)); }
 
 h1, h2 { font-family:'Caveat','Zen Maru Gothic',sans-serif; font-weight:500; text-align:center; line-height:1.5; outline:none; }
 h1 { font-size:1.7rem; margin-bottom:1.2rem; }
 h2 { font-size:1.45rem; margin-bottom:1rem; }
-h1 span, h2 span { display:block; }
 .txt { white-space:pre-line; color:var(--ink-mid); }
-.txt .e { display:block; font-size:1.22rem; line-height:1.45; }
+.txt .e { display:block; font-size:1.15rem; line-height:1.5; }
 .txt p + p { margin-top:.7rem; }
 .lead { margin-bottom:1.8rem; }
 .step { text-align:center; color:var(--ink-mid); font-size:1rem; margin-bottom:.4rem; }

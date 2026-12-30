@@ -16,13 +16,40 @@ let S = { id: newId(), page: 0, a: {} };
 try { S = JSON.parse(sessionStorage.getItem(KEY)) || S; } catch (e) {}
 const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
-// 中英分段顯示；[文字](網址) 變成連結
+// ── 語言：一次只顯示一種；送出的答案還是表單原本的完整文字 ──
+let lang = /[?&]lang=en/.test(location.search) ? 'en' : 'zh', view;
+const cjk = /[\u3400-\u9fff]/;
+function pair(s) { // 一行文字 → [中文, 英文]
+  if (FORM.both && FORM.both[s]) return FORM.both[s];
+  if (s[0] === '=') return [s.slice(1), s.slice(1)]; // = 開頭：兩種語言都顯示
+  if (!cjk.test(s)) return ['', s];
+  const m = s.match(/^(.+?)｜([A-Za-z].*)$/) || s.match(/^(.+?) \/ ([A-Za-z].*)$/) || s.match(/^(.+[。？])\s?([A-Z].*)$/) || s.match(/^([\u3400-\u9fff]+)（([A-Za-z ]+)）$/);
+  if (!m) return [s, ''];
+  const head = (m[1].match(/^(\d\ufe0f\u20e3 |\d\. |• )/) || [''])[0], tail = (m[2].match(/\s?[（(][^（()）]*[)）]$/) || [''])[0];
+  return [m[1] + (/[)）]$/.test(m[1]) ? '' : tail), head + m[2]];
+}
+const L = s => cjk.test(s) || s.includes('\n')
+  ? s.split(/\n\s*\n/).map(p => p.split('\n').map(l => l && pair(l)[lang === 'en' ? 1 : 0]).filter(Boolean).join('\n')).filter(Boolean).join('\n\n').trim() : s;
+
+function setLang(to) {
+  lang = to;
+  document.documentElement.lang = to === 'en' ? 'en' : 'zh-Hant';
+  document.documentElement.classList.toggle('en-mode', to === 'en');
+  document.getElementById('btnZh').classList.toggle('active', to === 'zh');
+  document.getElementById('btnEn').classList.toggle('active', to === 'en');
+  try { history.replaceState(null, '', to === 'en' ? '?lang=en' : location.pathname); } catch (e) {}
+  if (view) view();
+}
+document.getElementById('btnZh').onclick = () => setLang('zh');
+document.getElementById('btnEn').onclick = () => setLang('en');
+
+// 說明文字；[文字](網址) 變成連結
 function text(str, cls = '') {
   const box = $('div', { className: 'txt ' + cls });
-  str.trim().split(/\n\s*\n/).forEach(par => {
+  L(str).split(/\n\s*\n/).forEach(par => {
     const p = $('p');
     par.split('\n').forEach((line, i) => {
-      const span = $('span', { className: /[\u3400-\u9fff]/.test(line) ? '' : 'e' });
+      const span = $('span', { className: cjk.test(line) ? '' : 'e' });
       line.split(/(\[[^\]]+\]\(https:[^)]+\))/).forEach(s => {
         const m = s.match(/^\[(.+)\]\((.+)\)$/);
         span.append(m ? $('a', { href: m[2], target: '_blank', rel: 'noopener', textContent: m[1] }) : s);
@@ -35,8 +62,7 @@ function text(str, cls = '') {
   return box;
 }
 
-// 標題的中文、英文各一行
-const heading = (tag, title) => $(tag, { tabIndex: -1 }, ...title.split('｜').map(t => $('span', { textContent: t })));
+const heading = (tag, title) => $(tag, { tabIndex: -1, textContent: L(title) });
 
 function options(q, name, get, set) {
   const type = q.type === 'check' ? 'checkbox' : 'radio';
@@ -49,25 +75,25 @@ function options(q, name, get, set) {
   const box = q.options.map(o => {
     const input = $('input', { type, name, checked: cur().includes(o) });
     input.onchange = () => change(o, input.checked);
-    return $('label', { className: 'o' }, input, $('span', { textContent: o }));
+    return $('label', { className: 'o' }, input, $('span', { textContent: L(o) }));
   });
   if (q.other) {
     const had = cur().find(v => v.other != null);
     const input = $('input', { type, name, checked: !!had });
     const field = $('input', { type: 'text', maxLength: 500, value: had ? had.other : '' });
-    field.setAttribute('aria-label', '其他 Other');
+    field.setAttribute('aria-label', L('其他｜Other'));
     input.onchange = () => { change({ other: field.value }, input.checked); if (input.checked) field.focus(); };
     field.oninput = () => { input.checked = true; change({ other: field.value }, true); };
-    box.push($('div', { className: 'o other' }, $('label', { className: 'o', style: 'padding:0' }, input, $('span', { textContent: '其他｜Other' })), field));
+    box.push($('div', { className: 'o other' }, $('label', { className: 'o', style: 'padding:0' }, input, $('span', { textContent: L('其他｜Other') })), field));
   }
   return box;
 }
 
 function question(q, n) {
-  if (q.type === 'info') return $('div', { className: 'info' }, $('h3', { textContent: q.title }), q.help ? text(q.help) : null);
+  if (q.type === 'info') return $('div', { className: 'info' }, $('h3', { textContent: L(q.title) }), q.help ? text(q.help) : null);
   const get = () => S.a[q.title], set = v => { S.a[q.title] = v; save(); el.classList.remove('bad'); };
   const single = q.type === 'text' || q.type === 'long' || q.type === 'date';
-  const title = $(single ? 'label' : 'legend', { className: 't' }, q.title, q.required ? $('span', { className: 'req', textContent: ' *' }) : null);
+  const title = $(single ? 'label' : 'legend', { className: 't' }, L(q.title), q.required ? $('span', { className: 'req', textContent: ' *' }) : null);
   const el = $(single ? 'div' : 'fieldset', { className: 'q' }, title, q.help ? text(q.help) : null);
   const name = 'q' + n;
 
@@ -83,7 +109,7 @@ function question(q, n) {
     const [d, t] = (get() || ' ').split(' ');
     const date = $('input', { type: 'date', value: d }), time = $('input', { type: 'time', value: t });
     date.oninput = time.oninput = () => set((date.value + ' ' + time.value).trim());
-    el.append($('div', { className: 'two' }, $('label', {}, '日期 Date', date), $('label', {}, '時間 Time', time)));
+    el.append($('div', { className: 'two' }, $('label', {}, L('日期｜Date'), date), $('label', {}, L('時間｜Time'), time)));
   } else if (q.type === 'scale') {
     const box = $('div', { className: 'scale' });
     for (let i = 1; i <= 7; i++) {
@@ -91,16 +117,16 @@ function question(q, n) {
       input.onchange = () => set(i);
       box.append($('label', {}, String(i), input));
     }
-    el.append(box, $('div', { className: 'ends' }, $('span', { textContent: q.ends[0] }), $('span', { textContent: q.ends[1] })));
+    el.append(box, $('div', { className: 'ends' }, $('span', { textContent: L(q.ends[0]) }), $('span', { textContent: L(q.ends[1]) })));
   } else if (q.type === 'grid') {
-    q.rows.forEach((r, i) => el.append($('fieldset', { className: 'row' }, $('legend', { className: 't', textContent: r }),
+    q.rows.forEach((r, i) => el.append($('fieldset', { className: 'row' }, $('legend', { className: 't', textContent: L(r) }),
       ...options({ type: 'check', options: q.options }, name + '-' + i, () => (get() || {})[r], v => set({ ...get(), [r]: v })))));
   } else {
     el.append(...options(q, name, get, set));
   }
   el.append($('p', { className: 'err', role: 'alert' }));
   el.check = () => {
-    const msg = problem(q, get());
+    const msg = L(problem(q, get()));
     el.classList.toggle('bad', !!msg);
     el.querySelector(':scope > .err').textContent = msg;
     return !msg;
@@ -120,12 +146,13 @@ function problem(q, v) {
 }
 
 function show(page, move = true) {
+  view = () => show(S.page, false);
   S.page = page; save();
   const p = FORM.pages[page], last = page === FORM.pages.length - 1;
   const head = heading(page ? 'h2' : 'h1', p.title);
   const items = (p.items || []).map(question);
-  const go = $('button', { type: 'button', className: 'go', textContent: last ? '送出 Submit' : page ? '下一頁 Next' : '開始 Start' });
-  const back = page ? $('button', { type: 'button', textContent: '上一頁 Back', onclick: () => show(page - 1) }) : null;
+  const go = $('button', { type: 'button', className: 'go', textContent: L(last ? '送出｜Submit' : page ? '下一頁｜Next' : '開始｜Start') });
+  const back = page ? $('button', { type: 'button', textContent: L('上一頁｜Back'), onclick: () => show(page - 1) }) : null;
   go.onclick = () => {
     const bad = items.filter(i => i.check && !i.check());
     if (bad.length) {
@@ -147,7 +174,7 @@ function show(page, move = true) {
 async function send(go, back) {
   main.querySelector('.fail')?.remove();
   go.disabled = back.disabled = true;
-  go.textContent = '送出中… Sending…';
+  go.textContent = L('送出中…｜Sending…');
   const a = FORM.pages.flatMap(p => p.items || []).filter(q => q.type !== 'info')
     .map(q => [q.title, S.a[q.title]]).filter(([, v]) => v != null && v !== '' && !(Array.isArray(v) && !v.length));
   try {
@@ -158,11 +185,12 @@ async function send(go, back) {
     });
     if (!(await r.json()).ok) throw 0;
     try { sessionStorage.removeItem(KEY); } catch (e) {}
-    main.replaceChildren($('div', { className: 'end' }, heading('h2', FORM.end.title), text(FORM.end.text, 'lead'), $('a', { href: './', textContent: '回到樹洞 Back to the hollow' })));
-    scrollTo(0, 0); main.querySelector('h2').focus({ preventScroll: true });
+    view = () => main.replaceChildren($('div', { className: 'end' }, heading('h2', FORM.end.title), text(FORM.end.text, 'lead'),
+      $('a', { href: lang === 'en' ? './?lang=en' : './', textContent: L('回到樹洞｜Back to the hollow') })));
+    view(); scrollTo(0, 0); main.querySelector('h2').focus({ preventScroll: true });
   } catch (e) {
     go.disabled = back.disabled = false;
-    go.textContent = '再送一次 Try again';
+    go.textContent = L('再送一次｜Try again');
     const fail = $('div', { className: 'fail', role: 'alert' }, text('還沒有送出成功，你填的內容都還在。請確認網路後再送一次；重送不會變成兩份。\n還是不行的話，請寫信到 eric.hypnotist@gmail.com。\n\nNot sent yet. Your answers are still here. Please check your connection and try again; it will not be sent twice.\nIf it still fails, email eric.hypnotist@gmail.com.'));
     main.append(fail); fail.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
@@ -177,8 +205,8 @@ async function check() {
     const { diff } = await (await fetch(API, { method: 'POST', body: JSON.stringify({ form: FORM.id, check: items }) })).json();
     msg = diff.length ? '和表單不一樣的地方：\n\n' + diff.join('\n\n') : '網頁和表單的 ' + items.length + ' 題完全一樣。';
   } catch (e) { msg = '連不到 code.gs，請檢查 forms.js 最上面的網址和部署設定。'; }
-  main.replaceChildren(text(msg));
+  main.replaceChildren($('div', { className: 'txt', textContent: msg }));
 }
 
 if (location.search === '?check') check();
-else show(Math.min(S.page, FORM.pages.length - 1), false);
+else { view = () => show(Math.min(S.page, FORM.pages.length - 1), false); setLang(lang); }
