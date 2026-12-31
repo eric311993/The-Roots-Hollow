@@ -23,6 +23,7 @@ const HARD = a => Object.entries(a['請回答下列問題｜Please answer below 
 // 要改題目、選項、價格，改這裡就好；服務選項裡的「mins」要留著，空檔的長度看它。when：答了什麼才會出現
 const FORM = {
   id: 'booking',
+  review: true, // 送出前先讓客人檢查一次
   both: { // 自動拆不好的選項，中英各寫一次（只影響顯示）
     '線上視訊 / Online Session (via Google Meet)': ['線上視訊 (Google Meet)', 'Online Session (via Google Meet)'],
     '到府服務 / House Call (請在下方提供地址 / Enter Address below, travel fees may apply.)': ['到府服務 (請在下方提供地址)', 'House Call (Enter Address below, travel fees may apply.)']

@@ -77,6 +77,16 @@ h1:focus-visible, h2:focus-visible { outline:none; }
 button { flex:1; min-height:50px; font:inherit; font-size:1.05rem; letter-spacing:.05em; border-radius:0; cursor:pointer; border:1px solid var(--rule); background:none; color:var(--ink-mid); }
 button.go { flex:2; background:var(--ink); border-color:var(--ink); color:var(--paper); }
 button:disabled { opacity:.55; cursor:default; }
+.part { border-top:1px solid var(--rule); padding:1.2rem 0; }
+.top { display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+.top h3, .info .top h3 { margin:0; font-family:'Caveat','Zen Maru Gothic',sans-serif; font-weight:500; font-size:1.12em; line-height:1.6; }
+.top .link { flex:none; min-width:44px; }
+.qa { margin-top:.8rem; }
+.ask { font-size:.88em; line-height:1.7; color:var(--ink-mid); }
+.ask.e { font-size:1em; line-height:1.5; }
+.ans { white-space:pre-line; overflow-wrap:anywhere; line-height:1.8; }
+.ans.none { color:var(--ink-mid); font-style:italic; }
+.addr { font:500 1.15rem/1.6 'LXGW WenKai TC',serif; overflow-wrap:anywhere; margin-bottom:.3rem; }
 .fail { margin-top:1.2rem; padding:1rem 1.2rem; border:1px solid var(--warn); background:#fff; }
 .end { text-align:center; }
 .trap { position:absolute; left:-9999px; }

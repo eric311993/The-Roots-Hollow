@@ -210,27 +210,80 @@ function problem(q, v) {
   return '';
 }
 
+// ── 送出前的檢查頁：FORM.review 有開才會出現（預約問卷）。答案只在客人自己的畫面上，還沒有送出 ──
+const DONE = FORM.pages.length - (FORM.review ? 0 : 1); // 最後一頁是第幾頁
+const answer = (q, v) => [].concat(v ?? []).map(x => x.other != null ? L('其他｜Other') + (lang === 'en' ? ': ' : '：') + x.other
+  : (q.options || []).includes(x) ? L(x) : String(x).trim()).filter(Boolean).join('\n'); // 客人自己打的字照原樣，不拆中英
+function whenText(v) { // 回傳 [時間, 小字說明]。存的是紐約時間；客人在別的時區，就寫他當地的時間，紐約時間放小字
+  if (!/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(v || '')) return [v || ''];
+  const utc = x => Date.parse(x.replace(' ', 'T') + ':00Z'), goal = utc(v);
+  let ms = goal;
+  for (let i = 0; i < 2; i++) ms += goal - utc(stamp(ms));
+  const at = z => dayOf(ms, z) + ' ' + timeOf(ms, z), ny = at(TZ), here = at(HERE);
+  return here === ny ? [ny, L('紐約時間｜New York time')]
+    : [here, lang === 'en' ? 'Your local time. This is ' + ny + ' in New York.' : '你所在地的時間，也就是紐約的 ' + ny];
+}
+function review(move) {
+  const qa = (t, v, note) => $('div', { className: 'qa' }, $('p', { className: 'ask ' + en(t), textContent: t }),
+    $('p', { className: 'ans ' + (v ? en(v) : 'none ' + en(L('沒有填｜Not answered'))), textContent: v || L('沒有填｜Not answered') }),
+    note ? $('p', { className: 'note ' + en(note), textContent: note }) : null);
+  const edit = (i, what) => {
+    const b = $('button', { type: 'button', className: 'link', textContent: L('修改｜Edit'), onclick: () => { S.edit = true; show(i); } });
+    b.setAttribute('aria-label', L('修改｜Edit') + (lang === 'en' ? ': ' : '：') + what);
+    return b;
+  };
+  const mail = q => q.input === 'email', at = FORM.pages.findIndex(p => (p.items || []).some(mail));
+  const parts = FORM.pages.map((p, i) => {
+    const list = (p.items || []).filter(q => q.type !== 'info' && !mail(q) && asked(q)).flatMap(q => {
+      const v = S.a[q.title];
+      return q.type === 'grid' ? q.rows.map(r => qa(L(r), answer(q, (v || {})[r]))) : [qa(L(q.title).split('\n')[0], ...(q.type === 'datetime' ? whenText(v) : [answer(q, v)]))];
+    });
+    return list.length ? $('section', { className: 'part' }, $('div', { className: 'top' }, $('h3', { textContent: L(p.title) }), edit(i, L(p.title))), ...list) : null;
+  });
+  const head = heading('h2', '確認你填寫的內容｜Review Your Answers');
+  const go = $('button', { type: 'button', className: 'go', textContent: L('確認送出｜Submit') });
+  const back = $('button', { type: 'button', textContent: L('上一頁｜Back'), onclick: () => show(FORM.pages.length - 1) });
+  go.onclick = () => { // 改過答案後，可能有題目變成要填
+    const bad = FORM.pages.findIndex(p => (p.items || []).some(q => q.type !== 'info' && asked(q) && problem(q, S.a[q.title])));
+    if (bad < 0) return send(go, back);
+    S.edit = true; show(bad);
+    main.querySelector('.go').click();
+  };
+  main.onchange = null;
+  main.replaceChildren(...[
+    $('p', { className: 'step', textContent: DONE + ' / ' + DONE }), $('div', { className: 'bar' }, $('i', { style: 'width:100%' })),
+    head, text('送出前，請再看一次你填寫的內容。\nPlease review your answers before submitting.', 'lead'),
+    at < 0 ? null : $('div', { className: 'info mailto' }, $('div', { className: 'top' }, $('h3', { textContent: 'Email' }), edit(at, 'Email')),
+      $('p', { className: 'addr', textContent: String(S.a[FORM.pages[at].items.find(mail).title] || '').trim() }), text('確認信會寄到這裡，請確認沒有打錯。\nYour confirmation will be sent here. Please make sure it’s correct.')),
+    ...parts, $('div', { className: 'btns' }, back, go)
+  ].filter(Boolean));
+  if (move) { scrollTo(0, 0); head.focus({ preventScroll: true }); }
+}
+
 function show(page, move = true) {
   view = () => show(S.page, false);
-  S.page = page; save();
+  S.page = page; if (page === FORM.pages.length) S.edit = false;
+  save();
+  if (page === FORM.pages.length) return review(move);
   const p = FORM.pages[page], last = page === FORM.pages.length - 1;
   const head = heading(page ? 'h2' : 'h1', p.title);
   const items = (p.items || []).map(question);
   main.onchange = () => items.forEach((el, i) => { el.hidden = !asked(p.items[i]); if (el.refresh) el.refresh(); }); // 換了服務，空檔要跟著變
-  const go = $('button', { type: 'button', className: 'go', textContent: L(last ? '送出｜Submit' : page ? '下一頁｜Next' : '開始｜Start') });
-  const back = page ? $('button', { type: 'button', textContent: L('上一頁｜Back'), onclick: () => show(page - 1) }) : null;
+  const go = $('button', { type: 'button', className: 'go', textContent: L(S.edit ? '回到檢查頁｜Back to Review' : last ? (FORM.review ? '檢查內容｜Review' : '送出｜Submit') : page ? '下一頁｜Next' : '開始｜Start') });
+  const back = page && !S.edit ? $('button', { type: 'button', textContent: L('上一頁｜Back'), onclick: () => show(page - 1) }) : null;
   go.onclick = () => {
     const bad = items.filter(i => i.check && !i.check());
     if (bad.length) {
       bad[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
       const f = bad[0].querySelector('input, textarea');
       if (f) f.focus({ preventScroll: true });
-    } else if (last) send(go, back);
+    } else if (S.edit) show(FORM.pages.length);
+    else if (last && !FORM.review) send(go, back);
     else show(page + 1);
   };
   main.replaceChildren(...[
-    page ? $('p', { className: 'step', textContent: page + ' / ' + (FORM.pages.length - 1) }) : null,
-    page ? $('div', { className: 'bar' }, $('i', { style: `width:${page / (FORM.pages.length - 1) * 100}%` })) : null,
+    page ? $('p', { className: 'step', textContent: page + ' / ' + DONE }) : null,
+    page ? $('div', { className: 'bar' }, $('i', { style: `width:${page / DONE * 100}%` })) : null,
     head, p.text ? text(p.text, 'lead') : null, ...items,
     $('div', { className: 'btns' }, back, go)
   ].filter(Boolean));
@@ -238,8 +291,9 @@ function show(page, move = true) {
 }
 
 async function send(go, back) {
+  const lock = on => main.querySelectorAll('button').forEach(b => { b.disabled = on; });
   main.querySelector('.fail')?.remove();
-  go.disabled = back.disabled = true;
+  lock(true);
   go.textContent = L('送出中…｜Sending…');
   const a = FORM.pages.flatMap(p => p.items || []).filter(q => q.type !== 'info')
     .map(q => [q.title, asked(q) ? S.a[q.title] ?? '' : '']); // 沒填的也送，試算表的欄位才會照題目順序
@@ -257,7 +311,7 @@ async function send(go, back) {
       $('a', { href: lang === 'en' ? './?lang=en' : './', textContent: L('回到樹洞｜Back to the hollow') })));
     view(); scrollTo(0, 0); main.querySelector('h2').focus({ preventScroll: true });
   } catch (e) {
-    go.disabled = back.disabled = false;
+    lock(false);
     go.textContent = L('再送一次｜Try again');
     const fail = $('div', { className: 'fail', role: 'alert' }, text('還沒有送出成功，你填的內容都還在。請確認網路後再送一次；重送不會變成兩份。\n還是不行的話，請寫信到 eric.hypnotist@gmail.com。\n\nNot sent yet. Your answers are still here. Please check your connection and try again; it will not be sent twice.\nIf it still fails, email eric.hypnotist@gmail.com.'));
     main.append(fail); fail.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -267,12 +321,12 @@ async function send(go, back) {
 // 送出前，這個時間剛好被別人訂走
 function again() {
   const at = FORM.pages.findIndex(p => (p.items || []).some(q => q.type === 'datetime'));
-  S.a[FORM.pages[at].items.find(q => q.type === 'datetime').title] = ''; S.slot = false; F.at = 0;
+  S.a[FORM.pages[at].items.find(q => q.type === 'datetime').title] = ''; S.slot = false; F.at = 0; S.edit = !!FORM.review;
   show(at);
   const box = main.querySelector('.slots');
   box.before($('p', { className: 'gone', role: 'alert', textContent: L('這個時間剛剛被訂走了，請再選一個。你填的其他內容都還在。｜That time was just taken. Please choose another. Your other answers are still here.') }));
   box.parentNode.scrollIntoView({ block: 'start' });
 }
 
-view = () => show(Math.min(S.page, FORM.pages.length - 1), false);
+view = () => show(Math.min(S.page, DONE), false);
 setLang(lang);
