@@ -44,8 +44,8 @@ When you are ready, tell the hollow what is on your mind.
 =the Hypnotist @ The Roots Hollow
 =Certified NGH Hypnotist (NGH ID#95080)` },
 
-    { title: '進入樹根樹洞｜Entering the Roots Hollow', text: `請提供基本資料，讓我們能更準確地稱呼與聯繫你。
-Let’s start with some basic information so we can connect with you properly.
+    { title: '進入樹根樹洞｜Entering the Roots Hollow', text: `請提供基本資料，方便更準確地稱呼與聯繫你。
+Let’s start with some basic information so I can connect with you properly.
 
 （你在這裡寫下的，和之後談話的內容，都會保密。）
 (What you write here, and what we talk about in our sessions, stays confidential.)`, items: [
@@ -92,8 +92,8 @@ There is no specific format or expectation—anything you feel is important is w
     { title: '身心與安全考量｜Well-being & Safety', text: `此區塊的問題用於協助了解你目前的身心狀態， 以判斷此刻是否適合進行催眠與內在探索， 或是否需要調整方式、暫緩進行、或討論其他更合適的支持選項。
 The following questions help us understand your current well-being, so we can determine whether hypnosis and inner exploration are appropriate at this time, or whether adjustments, postponement, or other supportive options should be considered.
 
-在某些情況下，我們可能會建議暫不進行催眠， 或邀請你與既有的專業支持（如心理師、精神科醫師）先行討論， 以確保整體過程的安全與支持性。
-In some situations, hypnosis may not be recommended immediately. We may suggest pausing, making adjustments, or discussing suitability with your existing professional support (such as a therapist or psychiatrist), to ensure a safe and supportive process.`, items: [
+在某些情況下，可能會建議暫不進行催眠， 或邀請你與既有的專業支持（如心理師、精神科醫師）先行討論， 以確保整體過程的安全與支持性。
+In some situations, hypnosis may not be recommended immediately. I may suggest pausing, making adjustments, or discussing suitability with your existing professional support (such as a therapist or psychiatrist), to ensure a safe and supportive process.`, items: [
       { type: 'grid', title: '請回答下列問題｜Please answer below questions', required: true, options: ['是 / Yes', '否 / No', '不確定 / Not Sure'], rows: [
         '是否曾經或正在服用會影響情緒、睡眠或意識狀態的藥物，例如鎮定劑、安眠藥、抗憂鬱藥？ Have you ever taken, or are you currently taking, any medication that affects mood, sleep, or awareness, such as sedatives, sleeping pills, or antidepressants?',
         '是否曾經或正在接受精神科或心理方面的協助？ Have you ever received, or are you currently receiving, psychological or psychiatric support?',
@@ -168,11 +168,11 @@ A guided session combining mindfulness, breath, body awareness, and hypnotic rel
 Through deep relaxation, we use breath and awareness to nourish the body,
 while reconnecting with inner light as a grounded form of self-regulation and empowerment.` },
       { type: 'info', title: '6️⃣ 生命藍圖解讀｜Life Chart Reading（60 mins｜99 USD）', help: `透過命盤（生命藍圖）的解讀，協助理解此刻正在展開的人生主題與內在課題。
-依個案狀態，可能使用人類圖、Gene Keys 或數字系統作為理解工具。
+依個案狀態，以彩虹數字學為主，亦可能使用人類圖、Gene Keys 或其他命理工具輔助解讀。
 此會談著重於看見與理解，不提供命定式預測，也不替你做人生決定。
 
 A reflective chart reading session to explore your current life themes and inner patterns.
-Human Design, Gene Keys, or numerology may be used as tools for insight.
+Rainbow Numerology is the main tool, and Human Design, Gene Keys, or other systems may be used for further insight.
 This session focuses on clarity and understanding, rather than prediction or decision-making.` },
       { type: 'info', title: '7️⃣ 海外遠距方案｜Overseas Remote Session (150 mins｜NTD 6,000)', help: `專為台灣或海外來訪者設計的遠距方案，透過 Google Meet 進行。150 分鐘內容可自由搭配，包含催眠探索、生命藍圖解讀，或兩者的組合，依你當下的狀態與需求靈活安排。
 
@@ -180,7 +180,7 @@ A remote session designed for clients in Taiwan and beyond, held via Google Meet
     ] },
 
     { title: '時間空間與費用｜Time, Space and Fee', text: `請選擇欲預約的服務、地點與時間。
-請注意，最終費用將依所選服務項目與實體地點（如曼哈頓諮商室租金或到府交通費）進行確認。
+請注意，最終費用將依所選服務項目與實體地點（如曼哈頓晤談室租金或到府交通費）進行確認。
 
 Please select your preferred service, location, and time.
 Please note that the final fee will be confirmed based on the selected service and physical location (e.g., Manhattan studio rental or travel fees for house calls).`, items: [
@@ -192,6 +192,8 @@ Please note that the final fee will be confirmed based on the selected service a
         '正念式催眠放鬆｜Hypnotic Mindful Relaxation（90 mins｜$159）',
         '生命藍圖解讀｜Life Chart Reading (60 mins｜$99)',
         '海外遠距方案｜Overseas Remote Session (150 mins｜NTD 6,000)'] },
+      { type: 'text', title: '出生時間與地點（選填）｜Time and Place of Birth (Optional)', help: `想看人類圖或 Gene Keys 的話會用到，例如：早上 8:30，台北。不知道可以留白。
+Used for Human Design or Gene Keys, for example: 8:30 AM, Taipei. Leave it blank if you are not sure.`, when: a => /^(生命藍圖|海外遠距)/.test(a['服務方案｜Service Rate (2026)']) },
       { type: 'radio', title: '偏好的地點｜Preferred Location', required: true, other: true, options: [
         '居家工作室 / Home Studio (Brooklyn, NY 11221)',
         '線上視訊 / Online Session (via Google Meet)',
@@ -199,9 +201,9 @@ Please note that the final fee will be confirmed based on the selected service a
         '到府服務 / House Call (請在下方提供地址 / Enter Address below, travel fees may apply.)'] },
       { type: 'text', title: '到府地址｜Address for the House Call', required: true, auto: 'street-address', when: a => /^到府服務/.test(a['偏好的地點｜Preferred Location']) },
       { type: 'datetime', title: '希望的時間｜Preferred Time', required: true, service: '服務方案｜Service Rate (2026)' },
-      { type: 'info', title: '付款說明｜Payment Instructions', help: `• 全額預付制：為保留您的預約時段，請於預約後 72 小時內、最晚在晤談開始前，透過 Venmo 或 Zelle 完成全額付款，並來訊通知您的付款資訊。
+      { type: 'info', title: '付款說明｜Payment Instructions', help: `• 全額預付制：為保留你的預約時段，請在預約後 72 小時內、最晚在晤談開始前，透過 Venmo 或 Zelle 完成全額付款，付款後再傳個訊息告知。
 
-• Full Upfront Payment: To secure your appointment, please complete the full payment via Venmo or Zelle within 72 hours of booking, and no later than the start of your session. Once completed, please notify us of your payment details.
+• Full Upfront Payment: To secure your appointment, please complete the full payment via Venmo or Zelle within 72 hours of booking, and no later than the start of your session. Once you have paid, please send me a message to let me know.
 
 =USA:
 =Venmo: @eric12356
@@ -224,21 +226,24 @@ I will send the transfer details once your time is confirmed.` },
 
     { title: '與樹根的約定 (服務協議)｜The Promise of the Roots (Agreement)', text: `為了確保探索過程安全且專業，請確認以下條款。
 To ensure a safe and professional space, please acknowledge the following terms.`, items: [
-      { type: 'info', title: '1. 身心狀態準備｜Mental State & Clarity', help: `• 我同意在諮詢當天保持清醒，不飲用酒精、使用大麻或任何會改變心智狀態的物質。我理解在引導過程中我會保持完全清醒，且有權隨時終止服務。
+      { type: 'info', title: '1. 身心狀態準備｜Mental State & Clarity', help: `• 我同意在諮詢當天保持清醒，不飲用酒精、使用大麻或任何會改變心智狀態的物質。我理解在引導過程中我會保有意識，且有權隨時終止服務。
 
-• I agree to arrive in a clear-headed state and will refrain from alcohol, cannabis or any mind-altering substances on the day of the session. I understand I will remain fully conscious and have the right to pause or terminate the session at any time.` },
-      { type: 'info', title: '2. 非醫療責任知情｜Non-Medical Disclaimer', help: `• 我理解本服務屬於非醫療性質，旨在進行個人探索與潛意識工作。這項服務不提供任何醫療或心理諮商診斷，亦無法取代專業的醫療治療。
+• I agree to arrive in a clear-headed state and will refrain from alcohol, cannabis or any mind-altering substances on the day of the session. I understand I will remain aware throughout and have the right to pause or terminate the session at any time.` },
+      { type: 'info', title: '2. 非醫療責任知情｜Non-Medical Disclaimer', help: `• 我理解本服務屬於非醫療性質，旨在進行個人探索與潛意識工作。這項服務不提供任何醫療或心理診斷，也不能取代專業的醫療或心理諮商。
 
 • I understand that this session is a non-medical service for personal exploration and subconscious work. It does not provide medical or psychiatric diagnosis, nor does it replace professional treatment.` },
-      { type: 'info', title: '3. 隱私與信任｜Privacy & Trust', help: `• 我理解分享的內容將受嚴格保密。我也明白個人的放鬆程度可能會影響當次探索的體驗。
+      { type: 'info', title: '3. 隱私與信任｜Privacy & Trust', help: `• 我理解分享的內容都會被嚴格保密，未經我同意不會對外分享。我也明白個人的放鬆程度可能會影響當次探索的體驗。
 
-• I understand that all shared content is strictly confidential. I also acknowledge that my level of relaxation may influence the experience of the session.` },
-      { type: 'radio', required: true, title: '是否同意晤談時錄音？｜Do you agree to have the session recorded?', help: `錄音方便我整理與後續紀錄，也可以提供給你回顧。整理時可能使用 AI 工具，會先移除姓名等資訊。晤談開始前會再跟你確認。
+• I understand that all shared content is kept strictly confidential and will not be shared without my consent. I also acknowledge that my level of relaxation may influence the experience of the session.` },
+      { type: 'radio', required: true, title: '是否同意晤談時錄音？｜Do you agree to have the session recorded?', help: `錄音方便整理晤談內容與後續紀錄，也能讓你事後自己回顧。整理時可能使用 AI 工具，會先移除姓名等資訊。晤談錄音前會再跟你提醒確認。
 
-A recording helps me organize my notes and keep records, and I can share it with you. I may use AI tools for this, after removing your name and other identifying details. I will check with you again before we begin.`, options: ['同意｜Yes', '不同意｜No', '現場討論｜Discuss at the session'] },
+A recording helps with organizing session notes and keeping records, and lets you listen back afterward. AI tools may be used for this, after your name and other identifying details are removed. You will be reminded and asked again before any recording starts.`, options: ['同意｜Yes', '不同意｜No', '現場討論｜Discuss at the session'] },
+      { type: 'radio', required: true, title: '是否同意匿名分享晤談的片段？｜Do you agree to have parts of your session shared anonymously?', help: `晤談中的部分內容，有時會拆開、改寫成文章，例如放在 Instagram。分享前會拿掉姓名和可以辨識身分的資訊。同意之後，如果想先看過再公開，隨時可以提出。不同意也不會影響晤談。
+
+Small parts of a session are sometimes rewritten as a post, for example on Instagram. Your name and identifying details are removed first. If you agree but would like to see it before it is published, just ask at any time. Saying no will not affect your session.`, options: ['同意｜Yes', '不同意｜No', '現場討論｜Discuss at the session'] },
       { type: 'info', title: '4. 更改與取消規定｜Rescheduling & Cancellation', help: `• 更改預約 / Rescheduling
 　◦ 晤談開始前可免費更改時間一次，請盡可能在 12 小時前通知。
-◦ You may reschedule once for free any time before the session starts. Please let us know at least 12 hours ahead if you can.
+◦ You may reschedule once for free any time before the session starts. Please let me know at least 12 hours ahead if you can.
 
 • 取消與退費 / Cancellations & Refunds
 　◦ 晤談開始前取消： 最高退還 50% 費用。
