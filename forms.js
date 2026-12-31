@@ -254,7 +254,7 @@ function review(move) {
     $('p', { className: 'step', textContent: DONE + ' / ' + DONE }), $('div', { className: 'bar' }, $('i', { style: 'width:100%' })),
     head, text('送出前，請再看一次你填寫的內容。\nPlease review your answers before submitting.', 'lead'),
     at < 0 ? null : $('div', { className: 'info mailto' }, $('div', { className: 'top' }, $('h3', { textContent: 'Email' }), edit(at, 'Email')),
-      $('p', { className: 'addr', textContent: String(S.a[FORM.pages[at].items.find(mail).title] || '').trim() }), text('確認信會寄到這裡，請確認沒有打錯。\nYour confirmation will be sent here. Please make sure it’s correct.')),
+      $('p', { className: 'addr', textContent: String(S.a[FORM.pages[at].items.find(mail).title] || '').trim() }), text('送出後，會寄一份你填寫的內容到這裡，請確認沒有打錯。\nAfter you submit, a copy of your answers will be sent here. Please make sure it’s correct.')),
     ...parts, $('div', { className: 'btns' }, back, go)
   ].filter(Boolean));
   if (move) { scrollTo(0, 0); head.focus({ preventScroll: true }); }
