@@ -18,7 +18,7 @@
 <nav class="nav"><a href="./">樹根樹洞 <img src="img/logo-192.webp" alt=""> <b>The Roots Hollow</b></a></nav>
 <main class="end" aria-live="polite"></main>
 <script>
-// 從通知信的「確認預約」連結打開。打開只是看，按了按鈕才寄信給客人
+// 從通知信或日曆行程裡的連結打開。打開只是看，按了按鈕才寄信給客人。確認過、晤談也開始了，同一個連結會變成寄感謝信
 const API = 'https://script.google.com/macros/s/AKfycby7YI5w8AtgKVItw2UH76130mOvkxk8X0c1YN-EtnwPrr9K6RkOKNbRrpQKaT0P8QQ-/exec'; // 同 forms.js
 const SAY = {
   wait: ['確認這個時段？', '按下去，客人就會收到確認信，裡面有付款方式。日曆上有「待確認」的話，也會一起拿掉。'],
@@ -26,30 +26,49 @@ const SAY = {
   title: ['確認信寄出去了', '日曆上的「待確認」拿不掉，請自己刪掉那三個字。'],
   done: ['這個預約已經確認過了', '確認信之前就寄了，不會再寄一次。'],
   gone: ['日曆上找不到這個預約', '行程已經刪掉了，所以沒有寄信給客人。'],
+  ready: ['寄感謝信', '晤談結束後，按下去就會寄給客人。裡面有催眠後的提醒、一個月的免費服務後諮詢，和回饋問卷。'],
+  thanked: ['感謝信寄出去了', '回饋問卷的連結也在信裡。'],
+  thankedBefore: ['感謝信已經寄過了', '每個預約只寄一封，不會再寄一次。'],
   none: ['找不到這個預約', '連結可能不完整，請從通知信再點一次。']
 };
 const main = document.querySelector('main'), id = location.hash.slice(1);
 const add = (tag, text, cls = '') => main.appendChild(Object.assign(document.createElement(tag), { textContent: text, className: cls }));
-let seen = {}, words = ''; // words：你自己寫的話，會放進確認信；沒寄成功也還在
-async function go(send) {
+let seen = {}, words = '', name = '', link = ''; // words：你自己寫的話，會放進信裡；沒寄成功也還在
+const field = (label, tag, value, max, set) => {
+  const q = add('label', '', 'q'), el = document.createElement(tag);
+  q.append(Object.assign(document.createElement('span'), { className: 't', textContent: label }), el);
+  Object.assign(el, { value, maxLength: max, oninput: () => set(el.value) });
+  return el;
+};
+const button = (text, run) => add('div', '', 'btns').append(Object.assign(document.createElement('button'), { className: 'go', textContent: text, onclick: run }));
+function thanks() {
+  field('怎麼稱呼他（可以不填）', 'input', name, 50, v => { name = v; });
+  add('p', '信的開頭會是「Hi 稱呼,」。', 'note');
+  Object.assign(field('錄音連結（可以不填）', 'input', link, 1000, v => { link = v; }), { type: 'url', inputMode: 'url', placeholder: 'https://' });
+  add('p', '沒有貼連結，信裡就不會提到錄音。Google Drive 的檔案要先開放給客人看。', 'note');
+  field('想跟客人說的話（可以不填）', 'textarea', words, 2000, v => { words = v; });
+  add('p', '會放在信的第一句後面。', 'note');
+  button('寄出感謝信', () => go({ thanks: id, name, link, words }));
+}
+async function go(send) { // send：要送出去的內容；沒有就只是看
   main.replaceChildren();
   add('p', send ? '寄出中…' : '讀取中…');
   let r = {};
-  try { r = await (await fetch(send ? API : API + '?booking=' + encodeURIComponent(id), send ? { method: 'POST', body: JSON.stringify({ confirm: id, words }) } : {})).json(); } catch (e) {}
+  try { r = await (await fetch(send ? API : API + '?booking=' + encodeURIComponent(id), send ? { method: 'POST', body: JSON.stringify(send) } : {})).json(); } catch (e) {}
   main.replaceChildren();
-  const [title, text] = SAY[r.state] || (send ? ['沒有確認成功', '請再按一次。已經寄出的不會重寄。' + (r.why ? '原因：' + r.why : '')] : ['現在讀不到', '請等一下再打開一次。']);
+  if (r.state === 'done' && r.thanks) r.state = r.thanks === 'ready' ? 'ready' : 'thankedBefore';
+  const [title, text] = SAY[r.state] || (send ? [send.thanks ? '感謝信沒有寄成功' : '沒有確認成功', '請再按一次。已經寄出的不會重寄。' + (r.why ? '原因：' + r.why : '')] : ['現在讀不到', '請等一下再打開一次。']);
   if (r.service) seen = r;
   add('h2', title);
   add('p', text, 'lead');
   if (seen.service) [seen.service, ...seen.time.split('／')].forEach(t => add('p', t));
+  if (r.state === 'ready' || (!r.state && send && send.thanks)) return thanks();
   if (r.state !== 'wait' && (r.state || !send)) return;
   if (seen.box) {
-    const q = add('label', '', 'q'), area = document.createElement('textarea');
-    q.append(Object.assign(document.createElement('span'), { className: 't', textContent: '想跟客人說的話（可以不填）' }), area);
-    Object.assign(area, { value: words, maxLength: 2000, oninput: () => { words = area.value; } });
+    field('想跟客人說的話（可以不填）', 'textarea', words, 2000, v => { words = v; });
     add('p', '會放在確認信裡，服務和時間的上面。', 'note');
   }
-  add('div', '', 'btns').append(Object.assign(document.createElement('button'), { className: 'go', textContent: '確認預約', onclick: () => go(true) }));
+  button('確認預約', () => go({ confirm: id, words }));
 }
 go(false);
 </script>
