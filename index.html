@@ -900,6 +900,33 @@ body.en-mode span.en, body.en-mode a.en { display: inline; }
 }
 .cta-btn-secondary:hover { border-color: var(--ink-mid); color: var(--ink); }
 
+/* ── 浮動的預約按鈕：看得到頁面下方的預約按鈕時，自己收起來 ── */
+.float-book {
+  position: fixed;
+  right: max(1.1rem, calc(50vw - var(--max) / 2 - 7rem));
+  bottom: calc(1.1rem + env(safe-area-inset-bottom));
+  z-index: 98;
+  display: flex;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+.float-book.away { opacity: 0; visibility: hidden; }
+.float-book a {
+  padding: 0.65rem 1.5rem;
+  border-radius: 99px;
+  background: #8a6846;
+  color: var(--paper);
+  box-shadow: 0 3px 14px rgba(44,37,26,0.25);
+  font-family: var(--title-zh);
+  font-size: 1rem;
+  line-height: 1.6;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.float-book a.en { font-family: var(--hand); font-size: 1.2rem; letter-spacing: 0.05em; }
+.float-book a:hover { background: #755638; }
+.float-book a:focus-visible { outline: 2px solid var(--moss); outline-offset: 3px; }
+
 /* ── Footer ── */
 footer {
   padding: 3rem var(--gutter);
@@ -1145,6 +1172,12 @@ footer {
     <li><a href="#numerology" onclick="closeMenu()"><span class="zh">數字</span><span class="en">Numerology</span></a></li>
     <li><a href="#contact" onclick="closeMenu()"><span class="zh">聯繫</span><span class="en">Contact</span></a></li>
   </ul>
+</div>
+
+<!-- 浮動的預約按鈕 -->
+<div class="float-book" id="floatBook">
+  <a href="booking.html" target="_blank" class="zh">預約</a>
+  <a href="booking.html?lang=en" target="_blank" class="en">Book</a>
 </div>
 
 <!-- 1. Welcome -->
@@ -1730,6 +1763,11 @@ const observer = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
 }, { threshold: 0.06 });
 document.querySelectorAll('.section').forEach(s => observer.observe(s));
+
+// 滑到頁面下方的預約按鈕，浮動按鈕就收起來
+new IntersectionObserver(([e]) => {
+  document.getElementById('floatBook').classList.toggle('away', e.isIntersecting || e.boundingClientRect.top < 0);
+}).observe(document.querySelector('.contact-cta'));
 
 // Language toggle
 function setLang(lang) {
